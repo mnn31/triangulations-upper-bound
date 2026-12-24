@@ -32,8 +32,26 @@ $b = 10/11$. So no such scheme proves a bound $c^n$ with $c < 300/11$. (The comp
 real $b$; $b \ge 0$ is needed only for (2.1).)
 
 *Scope.* Theorem 2 covers every share rule allowed by (ii), including non-local rules, shares of either sign, and
-shares that depend on the whole configuration. It does not cover other weight vectors, weight sent to 3-vints outside
-$\mathrm{Supp}(u)$, or arguments that do not bound each 3-vint separately (for example averaging).
+shares that depend on the whole configuration. Weights other than $1 + b(6-i)$ are the subject of Theorem 3. Neither
+theorem covers weight sent to 3-vints outside $\mathrm{Supp}(u)$, or arguments that do not bound each 3-vint separately
+(for example averaging).
+
+**Theorem 3 (any degree weights).** Replace (i) in Theorem 2 by
+- (i') it gives an inner point of degree $i$ the weight $w_i$, where $w = (w_i)_{i \ge 3}$ is any sequence of reals
+  such that, for some constant $C$, every triangulation of every $S^+$ satisfies
+  $\sum_{p\in S} w_{\deg p} \ge n - C$,
+
+and keep (ii) and (iii). Then some 3-vint of some real point set receives at least $300/11$. So no such scheme proves a
+bound $c^n$ with $c < 300/11$.
+
+The linear weights satisfy (i') with $C = 0$, by (2.1). With $C > 0$ the proof of Proposition 2.3 gives
+$\mathrm{tr}^+(n) \le c\,\frac{n}{n-C}\,\mathrm{tr}^+(n-1)$ for $n > C$, so $c^n$ up to a polynomial factor; this is
+why (i') allows a constant.
+
+*Scope.* Theorem 3 covers every weighting that depends only on the degree of the point, with any split allowed by (ii).
+It does not cover weights that depend on more than the degree, weight moved between different points of one
+triangulation, or the exclusions listed for Theorem 2. It is a statement about this class of schemes, not about every
+possible charging argument.
 
 The split used for Theorem 1 (S2E, Section 3) is in this class at $b = 10/11$. So its charges have maximum exactly
 $300/11$: the certificate gives $\le$, and the two point sets of Appendix B give $=$.
@@ -46,6 +64,7 @@ $300/11$: the certificate gives $\le$, and the two point sets of Appendix B give
   statement about labelled trees.
 - **Section 6 (computer):** check that statement exhaustively at $c = 300/11$.
 - **Section 7 (pen and paper, plus two explicit point sets):** Theorem 2.
+- **Section 7.1 (pen and paper, plus one triangulation of the torus checked by `weights/run.sh`):** Theorem 3.
 
 ---
 
@@ -465,6 +484,45 @@ certifier. It was rerun from a fresh copy on a second machine, with identical ou
 
 The two cores may lie in different point sets. The theorem needs only that each occurs in some point set.
 
+### 7.1 Any degree weights (proof of Theorem 3)
+
+*Proof.*
+1. *The cores under $w$.* Steps 1, 2 and 4 above do not use the form of the weights. An all-rigid window $U$ sends
+   exactly $w_{3+|U|}$, so under every split $\mathrm{ch}(v) = \sum_s n_s(K)\,w_{3+s}$ for both cores.
+2. *The mix.* With the counts of step 3,
+   $$\tfrac{3}{11}\,\mathrm{ch}(K_5) + \tfrac{8}{11}\,\mathrm{ch}(K_6)
+   = \tfrac{1}{11}\sum_s \big(3\,n_s(K_5) + 8\,n_s(K_6)\big)\,w_{3+s} = \tfrac{300}{11}\sum_{i=3}^{9} \mu_i\,w_i,$$
+   where $300\,\mu_i = 11, 33, 63, 82, 68, 35, 8$ for $i = 3, \ldots, 9$. So $\mu$ is a probability distribution on the
+   degrees, and its mean degree is exactly $6$.
+3. *A torus triangulation with degree distribution $\mu$.* `weights/torus_mu300.json` is a triangulation of the torus
+   with 300 vertices whose degree counts are exactly $300\,\mu$. `weights/verify_torus.py` checks, in exact integer
+   arithmetic:
+   - it is a closed surface of Euler characteristic 0;
+   - it has a periodic straight-line embedding in which all 600 triangles are positively oriented and their areas add
+     up to the area of the period cell. A degree one branched cover of the torus is a homeomorphism, so the lift is a
+     periodic triangulation of the plane;
+   - it contains two edge cycles that meet in one vertex.
+
+   `weights/block_disk.py` cuts the torus open along the two cycles. This gives a triangulated disk with one lift of each
+   triangle. The block of $k \times k$ translates is a disk with $300k^2 + 35k + 1$ vertices, $70k$ of them on its
+   boundary: the script checks this for $k \le 3$, and it holds for every $k$ because the translates are glued along
+   the lifts of the two cycles like the squares of a grid.
+4. *Point sets.* Place the boundary vertices of the $k \times k$ block in order on a circle, and every other vertex at the
+   average of its neighbours. By Tutte's theorem in Floater's form [Fl], this is a straight-line triangulation of a
+   strictly convex polygon $Q$. Put $Q$ inside a large triangle $\Delta$. Join each edge of $Q$ to the corner of
+   $\Delta$ whose direction is closest to the edge's outward normal, and close the gap at each of the three vertices
+   where this corner changes with one triangle on two corners. Each vertex of $Q$ gains at most two edges. A small
+   generic perturbation gives general position and changes no orientation. `weights/block_disk.py` does all of this
+   exactly for $k = 3$. The result is a set $S_k$ of $n_k = 300k^2 + O(k)$ points with a triangulation of $S_k^+$ in
+   which every point not on $Q$ has its torus degree. So for each $i$ the number of points of degree $i$ is
+   $300k^2\mu_i + O(k)$, and the $O(k)$ points on $Q$ have degree at most 11.
+5. *Conclusion.* By (i'), $\sum_{p\in S_k} w_{\deg p} \ge n_k - C$. The left side is
+   $300k^2 \sum_i \mu_i w_i + O(k)$, where the $O(k)$ depends only on $w_3, \ldots, w_{11}$. Divide by $300k^2$ and let
+   $k \to \infty$ to get $\sum_i \mu_i w_i \ge 1$. By step 2, one of the two cores receives at least $300/11$. $\square$
+
+For the linear weights, $\sum_i \mu_i w_i = 1$ exactly, because $\mu$ has mean degree 6; this is why Theorems 2 and 3
+give the same number. Only $w_3, \ldots, w_{11}$ enter the proof.
+
 ---
 
 ## 8. What is new, what is from [SS], and the limits
@@ -479,14 +537,16 @@ the published checker, and the exhaustive pass.
 - the S2E split and the flip identity (Lemma 3.1);
 - the bound for large windows (Lemma 4.4) and the exact S2E tables, including the partial 7-edge table (Lemma 4.2);
 - exact S2E block values;
-- the floor theorem (Theorem 2), and the fact that S2E reaches it.
+- the floor theorem (Theorem 2), and the fact that S2E reaches it;
+- the floor for any degree weights (Theorem 3).
 
 **Literature check.** As in [V2, §7] (23 Dec 2026).
 
 **Limits.**
-- No scheme in the class of Theorem 2 can go below $300/11$, for any $b$.
-- Going lower needs a different weight vector, transfers outside $\mathrm{Supp}(u)$, or an argument that does not bound
-  each 3-vint separately.
+- No scheme in the class of Theorem 2 can go below $300/11$, for any $b$, and by Theorem 3 neither can any scheme whose
+  weights depend only on the degree.
+- Going lower needs weights that depend on more than the degree (for example weight moved between points of one
+  triangulation), transfers outside $\mathrm{Supp}(u)$, or an argument that does not bound each 3-vint separately.
 - The proof is computer-assisted.
 
 ---
@@ -505,7 +565,12 @@ the published checker, and the exhaustive pass.
    edges, and the SAT solver.
 5. **Rounding** is a hand bound, as in [V2, §8 item 4].
 6. **Cited results.** Lemma 4.4 and the floor use [SS, Lemma 4.2] (an all-rigid window has support 1) and
-   [SS, Lemma 3.1(i)]. They are not reproved here.
+   [SS, Lemma 3.1(i)]. Theorem 3 also uses the convex embedding theorem of Tutte and Floater [Fl]. They are not
+   reproved here.
+7. **Theorem 3** rests on one triangulation of the torus, checked by `weights/run.sh` in exact arithmetic.
+
+[Fl] M. S. Floater, One-to-one piecewise linear mappings over triangulations, Math. Comp. 72 (2003), 685-696; see also
+W. T. Tutte, How to draw a graph, Proc. London Math. Soc. 13 (1963), 743-767.
 
 ---
 

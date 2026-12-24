@@ -1,5 +1,5 @@
 == 1. file hashes
-all 80 files match SHA256SUMS
+all 110 files match SHA256SUMS
 == 2. compile
 == 3. certificates (search + exact recheck)
 CERTIFIED c = 300/11 at b = 10/11
@@ -31,4 +31,5 @@ b = 10/11: uniform charge = 300/11 = 27.272727273; S2E charge = 300/11 = 27.2727
 flip-tree: R(R,R)|R(R,-)|R (6 edges)
 b = 10/11: uniform charge = 300/11 = 27.272727273; S2E charge = 300/11 = 27.272727273
 VERIFIED: both configurations have a 3-vint with charge exactly 300/11 at b = 10/11 under every split
-== all checks passed in 312 s
+VERIFIED: mu* is the degree distribution of a periodic plane triangulation with disk blocks
+== all checks passed in 259 s

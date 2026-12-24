@@ -33,6 +33,8 @@ Every picture ends at or below 300/11. Five pictures reach exactly 300/11.
 
 **300/11 is the end of this method.** For every b and every split whose shares add up to 1, some degree-3 point receives at least max(20 + 8b, 30 - 3b), which is at least 300/11, with equality only at b = 10/11. The reason is two small pictures in which every flip is blocked, so that the split does not matter. Explicit integer point sets for both are in `cores/`, and their charge is checked exactly: 300/11 at b = 10/11 under both splits. So no choice of b and no split in this family can give a bound below 300/11. Going lower needs a different idea, for example bounding the *average* weight a point receives rather than the worst case, as Sharir and Sheffer already noted.
 
+The same floor holds for any weights that depend only on the number of neighbours, not just 1 + b(6 - i), under any split: Theorem 3 of `NOTE_V3.md`, with its one computer check in `weights/` (a triangulation of the torus whose degrees match the two pictures). It does not cover schemes that move weight between different points of one triangulation.
+
 **What is not yet done.**
 - Proof logs for the SAT-solver steps. Agreement between programs with different encodings is strong evidence, but it is not a proof log.
 - An interval-arithmetic rerun of the floating-point pass. The pass uses a proved rounding margin, and every tree it does not clear by 1e-5 is rechecked in exact rational arithmetic.
@@ -194,6 +196,7 @@ Version 3:
 - `blocks/s2ewin.py`, `blocks/s2emine.py`: the SAT programs for the S2E tables and blocks.
 - `checker_s2e/`: the separately written program for version 3.
 - `checker2_s2e/`: a second separately written program for version 3, with its own model of order types.
+- `weights/`: the check for Theorem 3 (any degree weights): a triangulation of the torus and its exact verifiers.
 - `cores/`: the two point sets of the floor (`core5.cfg`, `core6.cfg`) and their exact verifier (`verify_s2e.py`).
 - `METHOD_S2E.md`, `NOTE_V3.md`.
 

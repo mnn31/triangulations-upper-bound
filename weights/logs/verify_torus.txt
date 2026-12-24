@@ -1,0 +1,4 @@
+vertices 300 edges 900 faces 600 Euler 0 histogram [(3, 11), (4, 33), (5, 63), (6, 82), (7, 68), (8, 35), (9, 8)]
+embedding: all 600 faces strictly ccw, total area = period cell; min doubled area 8350755 (scale 1000000 )
+cut cycle edges present: 35
+OK

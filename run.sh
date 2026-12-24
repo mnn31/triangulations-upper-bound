@@ -64,5 +64,6 @@ for c in core5 core6; do
   grep -q '^b = 10/11: uniform charge = 300/11 = 27.272727273; S2E charge = 300/11 ' "$TMP/$c.txt" || fail "$c charge"
 done
 echo "VERIFIED: both configurations have a 3-vint with charge exactly 300/11 at b = 10/11 under every split"
+PY="$PY" sh weights/run.sh > "$TMP/weights.txt" 2>&1 && tail -n 1 "$TMP/weights.txt" || { cat "$TMP/weights.txt"; fail "weights/run.sh (Theorem 3)"; }
 
 echo "== all checks passed in $(( $(date +%s) - start )) s"

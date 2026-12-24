@@ -1,0 +1,4 @@
+n_s K5 [1, 3, 5, 6, 4, 1] K6 [1, 3, 6, 8, 7, 4, 1]
+b 1 charges 28 27
+b 10/11 charges 300/11 300/11
+total 300/11 mu* (x300): {3: Fraction(11, 1), 4: Fraction(33, 1), 5: Fraction(63, 1), 6: Fraction(82, 1), 7: Fraction(68, 1), 8: Fraction(35, 1), 9: Fraction(8, 1)} mean degree 6

@@ -1,0 +1,7 @@
+block 1 x 1 : disk; V 336 E 935 F 600 boundary 70
+block 2 x 2 : disk; V 1271 E 3670 F 2400 boundary 140
+block 3 x 3 : disk; V 2806 E 8205 F 5400 boundary 210
+embedded block 3 x 3 : all 5400 faces nondegenerate, same orientation, areas sum to the strictly convex hull polygon
+  interior degree histogram [(3, 99), (4, 291), (5, 564), (6, 711), (7, 573), (8, 289), (9, 69)]
+  hull degree histogram [(2, 31), (3, 47), (4, 36), (5, 37), (6, 32), (7, 21), (8, 6)]  hull points 210  Euler check: sum(6-deg) = 426 = 2h+6 = 426
+with Delta: all 213 outer triangles ccw, areas of polygon + outer triangles = area of Delta; inner points 2806 , their degrees 3 to 9
