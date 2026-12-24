@@ -98,7 +98,7 @@ supp(U) is monotone in U's set of valid diagonals, so the objective is monotone 
 
 **BB7 (certificate rounding, `certify.py`).** bb reads M rounded up by 1e-9 and computes bc(T) = Phi(T) - max over embedded blocks of (Phi_K - M_up(K)) for every tree with Phi(T) > c - 1e-5. bb's fast pass uses blocks with <= 8 edges. A tree is cleared if bc(T) < c - 1e-5: the true bound is <= bc(T) + 2e-6 by BB4. Every other tree is listed and rechecked exactly: bbcheck.py for Phi(T) and every Phi_K, the exact rational M(K) of every embedded block (any size), and comparison with c in rationals. The claim is charge <= c, so equality passes. Each certify.py run uses its own temporary directory. bb ends the remainder file with b, the target, the block file and the row count, and certify.py stops (NOT CERTIFIED) unless these match its own run.
 
-## Part 5. What the two runs show
+## Part 5. What the runs show
 - b = 10/11, c = 5879/210: 673 blocks. bb (blocks with at most 8 edges) leaves 636 ordered trees, and the exact recheck clears all of them with every block. The largest exact bound is 5879/210, on the Figure 20 trees, via their own blocks. The family maximum of the per-window bound alone is 32.449.
 - First version, b = 10/11, c = 283/10: the 662 blocks with at most 8 edges (`data/blocks_b1011.tsv`). No exact recheck is needed there.
 - b = 1, c = 801/28: 71 blocks. Four ordered trees remain after bb, the orientations of Sharir and Sheffer's Figure 20 configuration. Their exact bound is 801/28 via their own block, with M = 801/28 attained by a real point set.

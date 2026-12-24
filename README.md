@@ -26,7 +26,7 @@ We make two changes:
 **Trust.**
 - All final comparisons are done in exact rational arithmetic. Floating point is used only with a proved error margin.
 - A separately written checker (`checker/`) repeats the whole pass and finds the same maximum: exactly 801/28 at b = 1, and exactly 5879/210 at b = 10/11.
-- Every block value with at most 8 edges at b = 10/11, and every one at b = 1, was computed by at least two of the programs in this folder. The 11 blocks with 9 edges at b = 10/11 were computed by `blocks/j3fast.py`, and by a separately written program that is not in this folder, with equal results. No tree that needs one of these 11 blocks comes within 1 of the bound.
+- Every block value with at most 8 edges at b = 10/11, and every one at b = 1, was computed by at least two of the programs in this folder. The 11 blocks with 9 edges at b = 10/11 were computed by `blocks/j3fast.py`, and by a separately written program that is not in this folder, with equal results. All 11 are needed, but every tree that relies on one ends at least 1.4 below the bound.
 - The explicit point set of Appendix A is checked in exact integer arithmetic.
 - Not yet done: proof logs for the SAT-solver steps, and an interval-arithmetic rerun of the floating-point pass.
 
@@ -49,7 +49,7 @@ One command:
 sh run.sh
 ```
 
-It checks every file against `SHA256SUMS`, compiles `bb.cpp` and `checker/mineblk.cpp`, runs both certificates, runs the separately written checker on both, and verifies the Appendix A configuration. It prints one CERTIFIED or VERIFIED line per check and stops at the first failure. It took about 130 s on a 4-core Linux machine, starting from a fresh copy. The expected output is in `logs/run.txt`.
+It checks every file against `SHA256SUMS`, compiles `bb.cpp` and `checker/mineblk.cpp`, runs both certificates, runs the separately written checker on both, and verifies the Appendix A configuration. It prints one CERTIFIED or VERIFIED line per check and stops at the first failure. It takes 1 to 4 minutes, depending on the machine (76 s in the log). The expected output is in `logs/run.txt`.
 
 The steps can also be run by hand:
 
@@ -116,8 +116,9 @@ One key in `data/blocks_b1.tsv`, `R(N,N)|R(N,N)|R(-,R)`, is not in canonical for
 ## Measured run times (Linux, 4 cores)
 | step | time |
 |---|---|
-| `sh run.sh` (everything below up to the checker, plus Appendix A) | about 130 s |
-| certify, b = 10/11 | 8 s |
+| `sh run.sh` (both main certificates, the checker and Appendix A) | 1 to 4 min |
+| certify, b = 10/11, c = 5879/210 | about 30 s |
+| certify, b = 10/11, c = 283/10 (first version) | 8 s |
 | certify, b = 1 | 4 s |
 | checker pass, each b | about 1 min |
 | `recompute.py tables --all` (12,600 rows) | 3.6 min |

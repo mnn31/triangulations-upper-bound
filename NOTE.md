@@ -285,8 +285,8 @@ real 3-vint, of the sibling class `R(-,N)|R|R(R,R)`, with exactly this charge. T
 trees have block value $5879/210$.
 
 The program `bb` uses only blocks with at most 8 edges. At $b = 10/11$ it leaves 636 ordered trees, which `certify.py`
-rechecks exactly with every block, including the 11 with 9 edges. The trees that need a 9-edge block end more than 1
-below $c$, so none of these 11 values is close to deciding the result.
+rechecks exactly with every block, including the 11 with 9 edges. All 11 are needed: without them, some
+trees stay above $c$. With them, every tree whose best block has 9 edges ends at $26.5836$ or less, which is $1.41$ below $c$.
 
 The first version of this note had $c = 283/10$ at $b = 10/11$, from the 662 blocks with at most 8 edges
 (`data/blocks_b1011.tsv`). There the maximum bound was $28.298808\ldots$
@@ -298,7 +298,7 @@ One key in the $b = 1$ block file, `R(N,N)|R(N,N)|R(-,R)`, is not in canonical f
 `R(-,R)|R(N,N)|R(N,N)`). Neither program matches it, so that block is unused. This can only weaken the bound, never make
 it wrong. The block data are left exactly as certified.
 
-**Further cross-checks** (all in this folder).
+**Further cross-checks** (in this folder unless stated).
 - A separately written checker (`checker/`) repeats the whole pass with its own branch codes, matchings, canonical keys
   and chain bonus in long double, and rechecks every tree within $0.05$ of $c$ exactly. Its maximum bound is exactly
   $801/28$ at $b = 1$ (4 trees in the band) and exactly $5879/210$ at $b = 10/11$ (35 trees in the band), with no tree
@@ -307,8 +307,9 @@ it wrong. The block data are left exactly as certified.
   written `checker/j3mine.py`, which uses its own encoding and enumerates every joint diagonal pattern, without the
   monotonicity argument. The first program `blocks/j3.py` also gives the same values on all 71 blocks at $b = 1$ and on
   69 blocks at $b = 10/11$. There were no mismatches.
-- The 11 blocks with 9 edges at $b = 10/11$ were computed by `blocks/j3fast.py`. A separately written program with its own
-  encoding, which is not in this folder, gives equal values for all 673 blocks, and its own pass over the family gives a
+- The 11 blocks with 9 edges at $b = 10/11$ were computed by `blocks/j3fast.py`. `checker/j3mine.py` has not yet been run to
+  the end on them, and this folder has no log for them. A separately written branch-and-bound program with its own encoding,
+  which is not in this folder, gives equal values for all 673 blocks, and its own pass over the family gives a
   maximum of exactly $5879/210$.
 - All 12,600 table rows were recomputed from scratch (`recompute.py tables --all`), with no mismatch.
 - A separately written evaluator matches the program's $\Phi$ (bonus included) on 200 sampled trees at $b = 10/11$ to the
@@ -342,7 +343,7 @@ it wrong. The block data are left exactly as certified.
 | `appendixA/appendixA.cfg` | the Appendix A configuration | 435 B | `5f95e44d6317e7dc569f2e5b1dacef1d30066d9f5d02888b66045ce9e7fa7d94` |
 | `appendixA/verify_cfg.py` | exact verifier for Appendix A | 4,522 B | `4c7f0f46c58b028c8a59435a422c4e8c55b25f686bd4b366f51efd1e3a3a50e8` |
 
-Run times on 4 cores: the pass takes 8 s at $b = 10/11$ and 4 s at $b = 1$. Recomputing every block value with the second program takes 20 minutes at $b = 10/11$ and 1 minute at $b = 1$; the first program needs up to 40 minutes for the single 9-edge block. README.md lists measured times for every step.
+Run times on 4 cores: the pass takes about 30 s at $b = 10/11$ and 4 s at $b = 1$. With the second program, `blocks/j3fast.py`, recomputing the block values takes 20 minutes for the 662 blocks with at most 8 edges at $b = 10/11$, about 26 more minutes for the 11 with 9 edges, and 1 minute at $b = 1$. The first program, `blocks/j3.py`, needs up to 40 minutes for the 9-edge block at $b = 1$, and was not run on the other 11. README.md lists measured times for every step.
 
 ---
 
@@ -374,7 +375,7 @@ Run times on 4 cores: the pass takes 8 s at $b = 10/11$ and 4 s at $b = 1$. Reco
   page of A. Sheffer;
 - web searches.
 
-No upper bound below $30^n$ was found. The record stands at $\Omega(9.083095^n) \le \max_{|S|=n} \mathrm{tr}(S) < 30^n$:
+No upper bound below $30^n$ was found, apart from the first version of this note. The record stands at $\Omega(9.083095^n) \le \max_{|S|=n} \mathrm{tr}(S) < 30^n$:
 the lower bound is Rutschmann and Wettstein (arXiv:2203.07584, J. ACM 2023), the upper bound [SS]. Not reached: two
 theses, and Semantic Scholar (rate-limited). Not finding a result is not proof that none exists.
 
@@ -399,8 +400,9 @@ theses, and Semantic Scholar (rate-limited). Not finding a result is not proof t
    at 5, 5, 6.
 3. **SAT answers.** Tables 2 and 3 and all block values rely on the SAT solver's UNSAT answers being correct. No proof logs
    (e.g. DRAT) were produced or checked. Mitigations:
-   - at least two different block programs agree on every block (Section 6), one of them written separately with its own
-     encoding and full pattern enumeration;
+   - for the 733 blocks at $b = 1$ and with at most 8 edges at $b = 10/11$, at least two programs in this folder agree, one of
+     them written separately with its own encoding and full pattern enumeration. For the 11 blocks with 9 edges at
+     $b = 10/11$, the second program is not in this folder (Section 6);
    - Table 2 agrees with a second method on all 1,604 windows;
    - random real point sets never exceeded a table bound (1 million configurations for Table 2).
 
@@ -454,6 +456,6 @@ triangulations by the interval recursion with exact diagonal tests. Result:
   12 (6 edges). All-rigid windows have support 1, as checked;
 - charge $801/28$ at $b = 1$ and $5879/210$ at $b = 10/11$, exactly.
 
-The same configuration was checked exactly by three other independent programs. The trees `R(-,N)|R|R(R,R)` and
+The same configuration was also checked exactly by other programs of ours that are not in this folder. The trees `R(-,N)|R|R(R,R)` and
 `R(-,N)|R(R,R)|R` are not related by a symmetry, but they have the same certified block values: $801/28$ at $b = 1$ and
 $5879/210$ at $b = 10/11$.
