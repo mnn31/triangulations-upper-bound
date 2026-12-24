@@ -1,6 +1,6 @@
 """Recompute every block maximum M(K) in a block file with j3mine.py (own CNF, full joint-pattern
 enumeration, no monotonicity) and compare with the file's exact M (column 4).
-usage: python3 -I checkblocks.py BLOCKS.tsv P/Q [NPROC]   (rows of the file; b = P/Q)"""
+usage: python3 checkblocks.py BLOCKS.tsv P/Q [NPROC]   (rows of the file; b = P/Q)"""
 import sys, os, importlib.util
 from fractions import Fraction as F
 from multiprocessing import Pool

@@ -11,6 +11,6 @@ python3 -I checker/recheck.py 1 801/28 data/blocks_b1.tsv checker/out_b1.tsv
 python3 -I checker/recheck.py 10/11 283/10 data/blocks_b1011.tsv checker/out_b1011.tsv
 # optional, about 90 CPU-minutes: recompute every block maximum
 if [ "$1" = "--blocks" ]; then
-  python3 -I checker/checkblocks.py data/blocks_b1.tsv 1
-  python3 -I checker/checkblocks.py data/blocks_b1011.tsv 10/11
+  python3 checker/checkblocks.py data/blocks_b1.tsv 1
+  python3 checker/checkblocks.py data/blocks_b1011.tsv 10/11
 fi
