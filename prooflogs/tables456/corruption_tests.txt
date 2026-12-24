@@ -1,0 +1,12 @@
+key -|N(N(-,R),-)|N(-,N(R,-)), 1486 models, M = -76/4719
+0. untouched certificate	PASS	OK models 1486 max -76/4719 ; s VERIFIED  clauses 84187  lemmas 34278  deletions ignored 90648
+1. claimed M lowered by 1/10^9	REJECTED	line 3: value -76/4719 > claimed M -76000004719/4719000000000
+2. recorded value of model 663 changed by +1/1000	REJECTED	line 663: recorded value -18307/693000 != evaluated -19/693
+3. model 308 and its blocking clause dropped	REJECTED	proof: s NOT VERIFIED: lemma 20336 is not RUP
+4a. false unit lemma -chi(0,1,2) inserted at the start	REJECTED	proof: s NOT VERIFIED: lemma 1 is not RUP
+4a2. unit lemma dv var 259 inserted at the start	REJECTED	proof: s NOT VERIFIED: lemma 1 is not RUP
+4b. proof cut short (last 10% of lines dropped)	REJECTED	proof: s NOT VERIFIED: no empty clause derived (28373 lemmas)
+4c. first literal of lemma line 59595 negated	REJECTED	proof: s NOT VERIFIED: lemma 12938 is not RUP
+5. one dv literal dropped from the alpha of model 1333	REJECTED	line 1333: literal 129 needed but absent from alpha
+6. argmax model with one chirotope literal flipped	REJECTED	argmax model does not satisfy F(K)
+info: deleting one random lemma rejected in 0 of 10 trials

@@ -1,0 +1,8 @@
+c0	-|N(-,N)|R(-,N)	single
+c1	N(-,R)|R|N(R,-)	single
+c2	-|N(N,-)|R(N(-,R),-)	single
+c3	-|N(R(N(R,-),-),-)|N(-,R)	single
+c4	-|N(-,R)|N(-,N(N(-,R),-))	single
+c5	R(-,N)|R|R(R,R)	block
+c6	R(-,N)|R(-,N)|R(N,N)	block
+c7	R(-,N)|R(-,N)|R(-,R)	block

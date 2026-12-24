@@ -1,6 +1,6 @@
 # Counting triangulations: a new upper bound of (300/11)^n
 
-**Status.** This is a computer-assisted proof. It has not been peer reviewed. The SAT-solver answers it relies on (the window tables and the block maxima) come without proof logs. Everything needed to rerun the computation is in this folder.
+**Status.** This is a computer-assisted proof. It has not been peer reviewed. Every SAT-solver answer it needs (the window tables and the decisive block maxima) has a checked proof log, in `prooflogs/`. Everything needed to rerun the computation is in this folder.
 
 Author: Manan Gupta, 24 December 2026. Search and verification assisted with Claude (Anthropic).
 
@@ -36,12 +36,12 @@ Every picture ends at or below 300/11. Five pictures reach exactly 300/11.
 The same floor holds for any weights that depend only on the number of neighbours, not just 1 + b(6 - i), under any split: Theorem 3 of `NOTE_V3.md`, with its one computer check in `weights/` (a triangulation of the torus whose degrees match the two pictures). It does not cover schemes that move weight between different points of one triangulation.
 
 **What is not yet done.**
-- Proof logs for the SAT-solver steps. Agreement between programs with different encodings is strong evidence, but it is not a proof log.
 - An interval-arithmetic rerun of the floating-point pass. The pass uses a proved rounding margin, and every tree it does not clear by 1e-5 is rechecked in exact rational arithmetic.
-- In version 2, 6 of the 11 blocks with 9 edges have been recomputed by the separately written program `checker/j3mine.py` (equal); the other 5 have not been recomputed with it. All 11 were computed by `blocks/j3fast.py` and by a separately written program that is not in this folder, with equal results. The list is in `logs/recompute_blocks_b1011_v2_9edge_checker.txt`. Version 3 does not use these blocks.
+- In version 2, all 11 blocks with 9 edges have been recomputed by the separately written program `checker/j3mine.py`, with equal values. All 11 were also computed by `blocks/j3fast.py` and by a separately written program that is not in this folder, with equal results. The log is `logs/recompute_blocks_b1011_v2_9edge_checker.txt`. Version 3 does not use these blocks.
 
 ## Trust
 
+- Proof logs (`prooflogs/`): all 12,600 rows of tables 4 to 6, the 928 decisive 7-edge rows and the 62 decisive blocks, which alone give 300/11, are checked by a proof checker (LRAT with `lrat-check`, and DRUP with a separately written RUP checker), with every value recomputed by a short evaluator. 0 failures. This removes the SAT solvers from what must be trusted. Still trusted: the CNF generators (the definition of the model), the short evaluators, the proof checkers, the pass that combines the values, and the pen-and-paper lemmas. `sh prooflogs/sample.sh` runs a sample in about a minute; `prooflogs/README.md` says how to run everything (about 2 hours on 4 cores).
 - All final comparisons are done in exact rational arithmetic. Floating point is used only with a proved error margin.
 - A separately written program (`checker_s2e/`) recomputes the S2E window tables and block values with its own enumeration and evaluation code, repeats the whole pass at 300/11, and rechecks the remaining trees exactly. It finds nothing above 300/11, and the same 10 trees in the same 5 classes at exactly 300/11. It is not separate in every respect: like `blocks/s2emine.py` and `blocks/s2ewin.py`, it takes its description of order types from the version 2 checker (`checker/j3mine.py`).
 - The S2E window values for at most 6 edges (12,600 rows) and all 1,002 S2E block values were each computed by at least two programs, with equal results.
@@ -196,6 +196,7 @@ Version 3:
 - `blocks/s2ewin.py`, `blocks/s2emine.py`: the SAT programs for the S2E tables and blocks.
 - `checker_s2e/`: the separately written program for version 3.
 - `checker2_s2e/`: a second separately written program for version 3, with its own model of order types.
+- `prooflogs/`: proof logs for the SAT-solver answers the certificate needs, and their checkers.
 - `weights/`: the check for Theorem 3 (any degree weights): a triangulation of the torus and its exact verifiers.
 - `cores/`: the two point sets of the floor (`core5.cfg`, `core6.cfg`) and their exact verifier (`verify_s2e.py`).
 - `METHOD_S2E.md`, `NOTE_V3.md`.

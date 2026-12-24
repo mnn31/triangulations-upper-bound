@@ -66,4 +66,7 @@ done
 echo "VERIFIED: both configurations have a 3-vint with charge exactly 300/11 at b = 10/11 under every split"
 PY="$PY" sh weights/run.sh > "$TMP/weights.txt" 2>&1 && tail -n 1 "$TMP/weights.txt" || { cat "$TMP/weights.txt"; fail "weights/run.sh (Theorem 3)"; }
 
+echo "== 7. proof logs: a one-minute sample (the full runs: prooflogs/README.md)"
+CXX="$CXX" PY="$PY" sh prooflogs/sample.sh > "$TMP/prooflogs.txt" 2>&1 && tail -n 1 "$TMP/prooflogs.txt" || { cat "$TMP/prooflogs.txt"; fail "prooflogs/sample.sh"; }
+
 echo "== all checks passed in $(( $(date +%s) - start )) s"

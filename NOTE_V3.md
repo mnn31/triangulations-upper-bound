@@ -554,15 +554,21 @@ the published checker, and the exhaustive pass.
 ## 9. Gaps and open checks
 
 1. **Not peer reviewed.** This is a computer-assisted proof that has not been peer reviewed.
-2. **No proof logs for the solver answers.** Each S2E table row and each of the 1,002 block values ends with a SAT
-   solver's UNSAT answer, which has not been logged or checked by a proof checker. The values rest on the programs'
-   own assertions and on agreement between separately written programs (Section 6).
+2. **Proof logs.** Every solver answer the certificate needs has a checked proof log (`prooflogs/`). This covers
+   all 12,600 rows of tables 4 to 6, the 928 decisive 7-edge rows and the 62 decisive blocks; these alone give
+   300/11 (`prooflogs/decisive/run_minimal.sh`). Two separately written pipelines were used, one with LRAT proofs
+   checked by `lrat-check` and one with DRUP proofs checked by its own RUP checker. In each, every value is
+   recomputed from the recorded assignment by a short evaluator. 0 failures. The SAT solvers and the enumerating
+   programs are then no longer trusted. Still trusted: the CNF generators (the definition of the model of order
+   types and of the diagonal and flip variables), the two short evaluators, the proof checkers with their check
+   drivers, the pass that combines the values (`certify_s2e.py`, `bb_s2e.cpp`), and the pen-and-paper lemmas. The
+   other 2,257 7-edge rows and 940 blocks have no proof logs and are not needed.
 3. **The 7-edge table.** Only the 928 decisive rows matter (Section 4.3). They were recomputed by two separately
    written programs, with equal results (Section 6). The other 2,257 rows were computed by `blocks/s2ewin.py` only;
    none of them is needed.
 4. **The pass itself.** It was repeated by two separately written programs, with the same result (Section 6). Both
-   share with the certificate the definitions of Sections 3 and 4, the bound of Lemma 4.4 for windows with 7 or more
-   edges, and the SAT solver.
+   share with the certificate the definitions of Sections 3 and 4, and the bound of Lemma 4.4 for windows with 7 or
+   more edges. The pass has no proof log.
 5. **Rounding** is a hand bound, as in [V2, §8 item 4].
 6. **Cited results.** Lemma 4.4 and the floor use [SS, Lemma 4.2] (an all-rigid window has support 1) and
    [SS, Lemma 3.1(i)]. Theorem 3 also uses the convex embedding theorem of Tutte and Floater [Fl]. They are not

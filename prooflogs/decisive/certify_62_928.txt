@@ -1,0 +1,29 @@
+# certify_s2e b=10/11, c = 300/11 = 27.272727273; git HEAD none
+#   sha256[:16] 4a0f694e97bc489c  data/tab4_canon.tsv
+#   sha256[:16] 84908630f62255d9  data/supp5_canon.tsv
+#   sha256[:16] 294d3f17f8b10691  data/supp6_canon.tsv
+#   sha256[:16] e47ed9d6396f6a17  s2e/s2e_tab4.tsv
+#   sha256[:16] 4a5089a9494f3efc  s2e/s2e_tab5.tsv
+#   sha256[:16] e57bec02724e6320  s2e/s2e_tab6.tsv
+#   sha256[:16] 0c9a5382545981eb  s2e/s2e_tab7.tsv
+#   sha256[:16] a072ebd5be738146  blocks_62.tsv
+#   sha256[:16] b8528cddaf86e4eb  bb_s2e.cpp
+#   sha256[:16] 37b0d1c6a4bec8c2  bbcheck.py
+#   sha256[:16] 1beb86c3deccad85  phi_s2e.py
+#   sha256[:16] 119b1ca70b1f5ab5  windows.py
+#   sha256[:16] 94a1986f3e79b637  certify_s2e.py
+# 62 certified blocks read; problems: 0
+# bb: EXACT-FAMILY MAX (double, rounding bound in METHOD.md BB4) = 29.741103946   trees within 1e-5 of or above target 27.2727: 21809   time 10.3s
+# bb: UNFIXABLE by any caps on 7+ edge windows (best case still > target): 83 trees; worst best-case 28.277273  R | R(-,N) | R(R,R)
+# bb: BLOCKS (current caps): trees still above target 10; worst 27.272727  R | R(R,R) | R(-,N)
+# bb: BLOCKS + ideal caps on 7+ windows: trees still above target 0; worst -1000000000000000000.000000  - | - | -
+# remainder (bc >= c - 1e-5): 10 ordered trees
+# exact worst remainder bound 300/11 = 27.272727273 on R(-,N)|R(R,R)|R
+# classes attaining c exactly (equality, allowed): 5
+#   = R(-,N)|R(R,R)|R
+#   = R(-,N)|R|R(R,R)
+#   = R(-,R)|R(R,R)|R
+#   = R(-,R)|R|R(R,R)
+#   = R(R,R)|R|R
+# exact failures: 0
+CERTIFIED c = 300/11 at b = 10/11
