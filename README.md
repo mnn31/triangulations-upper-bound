@@ -1,10 +1,10 @@
-# Counting triangulations: a new upper bound of 28.3^n
+# Counting triangulations: a new upper bound of (5879/210)^n, below 28^n
 
 **Status.** This is a computer-assisted proof. It has not been peer reviewed. The SAT-solver answers it relies on (the support tables and the block maxima) come without proof logs. Everything needed to rerun the computation is in this folder.
 
 Author: Manan Gupta, 24 December 2026. Search and verification assisted with Claude (Anthropic).
 
-**What is proved.** Take n points in the plane, no three on a line. A triangulation splits their convex hull into triangles with corners at the points. The number of triangulations depends on the points, but it is at most **(283/10)^n = 28.3^n**, for every n ≥ 1.
+**What is proved.** Take n points in the plane, no three on a line. A triangulation splits their convex hull into triangles with corners at the points. The number of triangulations depends on the points, but it is at most **(5879/210)^n**, for every n ≥ 1, where 5879/210 = 27.99523...
 
 The previous best bound was 30^n, by Sharir and Sheffer (2011). The best known lower bound is about 9.08^n, so the true growth rate is still far from settled.
 
@@ -21,12 +21,12 @@ We make two changes:
 
 **A side result.** With Sharir and Sheffer's own weights (b = 1), the largest weight any point can receive is exactly 801/28 = 28.607... This is the value of their example (their Figure 20). An explicit integer point set with this charge is in `appendixA/`. So 801/28 is the limit of their method with those weights.
 
-**Limits.** At b = 10/11 the same explicit point set receives 5879/210 = 27.995..., so this method cannot go below about 28 at that b. To get much lower, one must bound the *average* weight rather than the worst case, as Sharir and Sheffer already noted.
+**Limits.** At b = 10/11 the same explicit point set receives exactly 5879/210. So this value is the exact maximum at b = 10/11, and the method cannot go lower at that b. We have not certified other values of b. To get much lower, one must bound the *average* weight rather than the worst case, as Sharir and Sheffer already noted.
 
 **Trust.**
 - All final comparisons are done in exact rational arithmetic. Floating point is used only with a proved error margin.
-- A separately written checker (`checker/`) repeats the whole pass and finds the same maximum: exactly 801/28 at b = 1, and 28.298808... at b = 10/11.
-- Every block value was computed by at least two different programs, one of them part of the separately written checker.
+- A separately written checker (`checker/`) repeats the whole pass and finds the same maximum: exactly 801/28 at b = 1, and exactly 5879/210 at b = 10/11.
+- Every block value with at most 8 edges at b = 10/11, and every one at b = 1, was computed by at least two of the programs in this folder. The 11 blocks with 9 edges at b = 10/11 were computed by `blocks/j3fast.py`, and by a separately written program that is not in this folder, with equal results. No tree that needs one of these 11 blocks comes within 1 of the bound.
 - The explicit point set of Appendix A is checked in exact integer arithmetic.
 - Not yet done: proof logs for the SAT-solver steps, and an interval-arithmetic rerun of the floating-point pass.
 
@@ -57,10 +57,16 @@ The steps can also be run by hand:
 c++ -O3 -std=c++17 -o bb bb.cpp -pthread
 ```
 ```bash
-python3 certify.py data/blocks_b1011.tsv 283 10 ./bb 10/11
+python3 certify.py data/blocks_b1011_v2.tsv 5879 210 ./bb 10/11
 ```
 ```bash
 python3 certify.py data/blocks_b1.tsv 801 28 ./bb 1
+```
+
+The first version of this result, 28.3^n (24 December 2026), used only the 662 blocks with at most 8 edges. It can still be checked:
+
+```bash
+python3 certify.py data/blocks_b1011.tsv 283 10 ./bb 10/11
 ```
 
 `certify.py` works as follows:
@@ -116,7 +122,7 @@ One key in `data/blocks_b1.tsv`, `R(N,N)|R(N,N)|R(-,R)`, is not in canonical for
 | checker pass, each b | about 1 min |
 | `recompute.py tables --all` (12,600 rows) | 3.6 min |
 | `recompute.py blocks --all`, b = 1 (71 rows, j3fast) | 56 s |
-| `recompute.py blocks --all`, b = 10/11 (662 rows, j3fast) | 20 min |
+| `recompute.py blocks --all`, b = 10/11 (662 rows, at most 8 edges, j3fast) | 20 min |
 | `recompute.py blocks --sample 6`, b = 10/11, `--ref` | 3 to 4 min |
 | `recompute.py blocks --sample 4`, b = 1, `--checker` (includes the 9-edge block) | about 7.5 min |
 
@@ -128,7 +134,7 @@ One key in `data/blocks_b1.tsv`, `R(N,N)|R(N,N)|R(-,R)`, is not in canonical for
 - `certify.py`: the certificate driver.
 - `recompute.py`: recomputes the tables and the block maxima.
 - `data/tab4_canon.tsv`, `data/supp5_canon.tsv`, `data/supp6_canon.tsv`: support bounds for windows with at most 6 edges (key, min, max).
-- `data/blocks_b1011.tsv` (662 rows), `data/blocks_b1.tsv` (71 rows): block maxima (key, edges, Phi_K, M_exact, M_float).
+- `data/blocks_b1011_v2.tsv` (673 rows; the 662 rows of `data/blocks_b1011.tsv` plus 11 blocks with 9 edges), `data/blocks_b1.tsv` (71 rows): block maxima (key, edges, Phi_K, M_exact, M_float).
 - `blocks/`: the SAT programs.
   - `j3.py`, `j3fast.py`: block maxima.
   - `minsupp.py`, `q1.py`: tables.

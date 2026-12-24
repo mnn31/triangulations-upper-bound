@@ -1,7 +1,7 @@
 # Method
 
 Claim. For every n, every set of n points in general position in the plane has at most c^n triangulations, with
-- c = 283/10 = 28.3, using the charging scheme below at b = 10/11 (main claim), and
+- c = 5879/210 = 27.99523..., using the charging scheme below at b = 10/11 (main claim), and
 - c = 801/28 = 28.6072 (decimal, rounded up), using b = 1 (second claim).
   This value is attained by an explicit integer point set (`appendixA/`, a configuration of the type of Sharir and Sheffer's Figure 20), so it is the exact maximum charge of the scheme with the weights 7 - i.
 
@@ -94,13 +94,14 @@ supp(U) is monotone in U's set of valid diagonals, so the objective is monotone 
   2. The search splits into cubes by the root reflex bits. Lemma A: for a rigid root edge e = (x, y) with apex q and opposite root vertex w, exactly one of x, y lies inside the triangle of the other three. The cover is checked by SAT in every run, and the run stops otherwise.
   3. One cube is run per orbit of the tree's automorphisms (rotations and reflections mapping the key to itself; a reflection also negates the chirotope). `--all` runs every cube.
   - The two programs agree on every block where both were run, including all 71 blocks at b = 1 and 69 at b = 10/11.
-- `checker/j3mine.py`, written separately, uses its own encoding and enumerates every joint diagonal pattern, without the monotonicity argument. It agrees on all 733 block values.
+- `checker/j3mine.py`, written separately, uses its own encoding and enumerates every joint diagonal pattern, without the monotonicity argument. It agrees on all 733 block values where it was run (all at b = 1, and all with at most 8 edges at b = 10/11).
 
 **BB7 (certificate rounding, `certify.py`).** bb reads M rounded up by 1e-9 and computes bc(T) = Phi(T) - max over embedded blocks of (Phi_K - M_up(K)) for every tree with Phi(T) > c - 1e-5. bb's fast pass uses blocks with <= 8 edges. A tree is cleared if bc(T) < c - 1e-5: the true bound is <= bc(T) + 2e-6 by BB4. Every other tree is listed and rechecked exactly: bbcheck.py for Phi(T) and every Phi_K, the exact rational M(K) of every embedded block (any size), and comparison with c in rationals. The claim is charge <= c, so equality passes. Each certify.py run uses its own temporary directory. bb ends the remainder file with b, the target, the block file and the row count, and certify.py stops (NOT CERTIFIED) unless these match its own run.
 
 ## Part 5. What the two runs show
-- b = 10/11, c = 283/10: 662 blocks. Every tree in F_3 with Phi(T) + bonus > 28.3 has an embedded block that brings its bound below 28.3 - 1e-5, so no exact recheck is needed. The family maximum of the per-window bound alone is 32.449.
+- b = 10/11, c = 5879/210: 673 blocks. bb (blocks with at most 8 edges) leaves 636 ordered trees, and the exact recheck clears all of them with every block. The largest exact bound is 5879/210, on the Figure 20 trees, via their own blocks. The family maximum of the per-window bound alone is 32.449.
+- First version, b = 10/11, c = 283/10: the 662 blocks with at most 8 edges (`data/blocks_b1011.tsv`). No exact recheck is needed there.
 - b = 1, c = 801/28: 71 blocks. Four ordered trees remain after bb, the orientations of Sharir and Sheffer's Figure 20 configuration. Their exact bound is 801/28 via their own block, with M = 801/28 attained by a real point set.
-- The separately written checker (`checker/mineblk.cpp`, `checker/recheck.py`) repeats both passes with its own code: maximum bound exactly 801/28 at b = 1, and 121480499834347160211277/4292777952263829128100 = 28.298808... at b = 10/11, with no tree above c.
+- The separately written checker (`checker/mineblk.cpp`, `checker/recheck.py`) repeats both passes with its own code: maximum bound exactly 801/28 at b = 1, and exactly 5879/210 at b = 10/11, with no tree above c.
 - One key in `data/blocks_b1.tsv`, R(N,N)|R(N,N)|R(-,R), is not canonical (canonical: R(-,R)|R(N,N)|R(N,N)), so no program matches it and the block is unused. This is harmless.
-- Lower bounds on any method of this kind: at b = 1, 801/28 (realised by `appendixA/`). At b = 10/11, 5879/210 = 27.995, the exact maximum M of the Figure 20 block, attained.
+- Lower bounds on any method of this kind: at b = 1, 801/28 (realised by `appendixA/`). At b = 10/11, 5879/210 (realised by `appendixA/`), so the bound above is the exact maximum there.

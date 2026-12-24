@@ -1,4 +1,4 @@
 bb
 checker/mineblk
-checker/out_*.tsv
+checker/out_*
 __pycache__/

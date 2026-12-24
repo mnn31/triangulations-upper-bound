@@ -13,12 +13,12 @@ b=1 c=801/28: trees rechecked 4; exact worst bound 801/28 = 28.607142857143 on R
 branches 723 J 4
 small windows 23819
 NONCANONICAL block key R(N,N)|R(N,N)|R(-,R) (unused, as in bb)
-blocks read 662, ordered images 3945
+blocks read 673, ordered images 4011
 b=10/11 J=4 triples 126239174
-BLOCK MODE c=283/10: trees with Phi > c - 1e-4: 1159546; max bound 28.298808180909 on R(N(R,R),-)|R(-,N(R,R))|R(N(R,-),N(R,-)); trees with bound > c - 0.05: 16
+BLOCK MODE c=5879/210: trees with Phi > c - 1e-4: 1488547; max bound 27.995238095239 on R|R(N,-)|R(R,R); trees with bound > c - 0.05: 35
 32.449222189988	R(R,R)|R(N,N)|R(N,N)
-32.411303885581	R(R,R)|R(N,N)|R(N(-,R),N)
-32.411303885581	R(R,R)|R(N,N)|R(N(R,-),N)
 32.411303885581	R(R,R)|R(N,N(-,R))|R(N,N)
 32.411303885581	R(R,R)|R(N,N(R,-))|R(N,N)
-b=10/11 c=283/10: trees rechecked 16; exact worst bound 121480499834347160211277/4292777952263829128100 = 28.298808180908 on R(N(R,R),-)|R(-,N(R,R))|R(N(R,-),N(R,-)) (block R(-,N(R,-))|R|R); bound > c: 0
+32.411303885581	R(R,R)|R(N,N)|R(N(-,R),N)
+32.411303885581	R(R,R)|R(N,N)|R(N(R,-),N)
+b=10/11 c=5879/210: trees rechecked 35; exact worst bound 5879/210 = 27.995238095238 on R|R(N,-)|R(R,R) (block R(-,N)|R|R(R,R)); bound > c: 0

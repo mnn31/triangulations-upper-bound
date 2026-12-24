@@ -2,16 +2,15 @@
 
 This program was written separately from the main programs (bb.cpp, bbcheck.py, certify.py and blocks/). It reads only
 the input files in `../data/`: the support tables `tab4_canon.tsv`, `supp5_canon.tsv` and `supp6_canon.tsv`, and the
-block files `blocks_b1.tsv` and `blocks_b1011.tsv`.
+block files `blocks_b1.tsv` and `blocks_b1011_v2.tsv`.
 
 Run `sh checker/run.sh` from the release folder (about 2 minutes). `sh checker/run.sh --blocks` also recomputes every
 block maximum (about 90 CPU-minutes, needs python-sat). It needs a C++17 compiler and python3. Expected output:
 - b = 1, c = 801/28: 168,430 trees with Phi > c - 1e-4; max bound 28.607142857144; 4 trees
   within 0.05; exact worst bound 801/28; bound > c: 0.
-- b = 10/11, c = 283/10: 1,159,546 trees with Phi > c - 1e-4; max bound 28.298808180909; 16
-  trees within 0.05; exact worst bound 121480499834347160211277/4292777952263829128100 =
-  28.298808180908; bound > c: 0.
-- `--blocks`: 71 and 662 blocks, mismatches 0.
+- b = 10/11, c = 5879/210: 1,488,547 trees with Phi > c - 1e-4; max bound 27.995238095239; 35
+  trees within 0.05; exact worst bound 5879/210 = 27.995238095238; bound > c: 0.
+- `--blocks`: 71 and 662 blocks (at most 8 edges at b = 10/11), mismatches 0.
 
 Files:
 - **mineblk.cpp:** exhaustive pass over all depth-3 flip trees (one per cyclic class).

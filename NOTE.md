@@ -1,4 +1,4 @@
-# Triangulations of planar point sets: the bound $(283/10)^n$
+# Triangulations of planar point sets: the bound $(5879/210)^n$
 
 24 Dec 2026. This is a computer-assisted proof. It has not been peer reviewed. Gaps are listed in Section 8.
 
@@ -13,7 +13,7 @@ For a finite point set $S$ in general position, $\mathrm{tr}(S)$ is its number o
 triangle containing $S$ in its interior with $S^+ = S \cup \{A,B,C\}$ in general position. Let $\mathrm{tr}^+(S,\Delta)$
 be the number of triangulations of $S^+$.
 
-**Theorem 1.** Let $c = 283/10$. For every $n \ge 1$, every set $S$ of $n$ points in general position and every such
+**Theorem 1.** Let $c = 5879/210 = 27.99523\ldots$ For every $n \ge 1$, every set $S$ of $n$ points in general position and every such
 triangle $\Delta$,
 $$\mathrm{tr}(S) \;\le\; \mathrm{tr}^+(S,\Delta) \;\le\; c^{\,n}.$$
 The same holds with $c = 801/28 = 28.607\ldots$
@@ -27,13 +27,16 @@ $801/28$ is the maximum. [SS, p. 13] showed this value cannot be beaten with the
 extremal. [SS, §8, p. 63] asked for the best base the approach can give, "which might well be the 'lower bound'
 $28\tfrac{17}{28}$". Theorem 2 confirms this.
 
+**Theorem 3.** With the weights $1 + b(6-i)$ at $b = 10/11$, every 3-vint receives charge at most $5879/210$. The 3-vint of
+Appendix A receives exactly this, so $5879/210$ is the maximum.
+
 **Structure of the proof.**
 - **Section 2 (pen and paper):** if every 3-vint receives at most $c$, then $\mathrm{tr}^+ \le c^n$.
 - **Sections 3 to 5 (pen and paper):** reduce "every 3-vint receives at most $c$" to a finite statement about a family of
   labelled trees, using bounds computed for small trees.
 - **Section 6 (computer):** check that finite statement exhaustively.
 
-Theorem 1 with $283/10$ uses the weight parameter $b = 10/11$. Theorem 1 with $801/28$, and Theorem 2, use $b = 1$.
+Theorem 1 with $5879/210$, and Theorem 3, use the weight parameter $b = 10/11$. Theorem 1 with $801/28$, and Theorem 2, use $b = 1$.
 
 ---
 
@@ -268,17 +271,25 @@ summation error is $< 7.2 \cdot 10^{-7}$. So every computed $\Phi(T)$ is within 
 
 **Results.**
 
-| | $b = 1$, $c = 801/28$ | $b = 10/11$, $c = 283/10$ |
+| | $b = 1$, $c = 801/28$ | $b = 10/11$, $c = 5879/210$ |
 |---|---|---|
 | $\max_{F_3} \Phi$ (no blocks) | 31.830171014, on `R(R,R)\|R(N,N)\|R(N,N)` | 32.449222190, same tree |
-| ordered trees with $\Phi > c - 10^{-5}$ | 168,215 | 1,159,021 |
-| certified blocks (5 / 6 / 7 / 8 / 9 edges) | 71 (6 / 12 / 39 / 13 / 1) | 662 (6 / 16 / 97 / 543 / 0) |
-| trees left for the exact recheck | 4 | 0 |
-| exact maximum of the bound | $801/28$, on `R(-,N)\|R(R,R)\|R` | $< 283/10$ |
+| ordered trees with $\Phi > c - 10^{-5}$ | 168,215 | 1,488,106 |
+| certified blocks (5 / 6 / 7 / 8 / 9 edges) | 71 (6 / 12 / 39 / 13 / 1) | 673 (6 / 16 / 97 / 543 / 11) |
+| trees left for the exact recheck | 4 | 636 |
+| exact maximum of the bound | $801/28$, on `R(-,N)\|R(R,R)\|R` | $5879/210$, on `R(-,N)\|R(R,R)\|R` |
 | outcome | certified | certified |
 
 At $b = 1$ the maximum $801/28$ is attained on `R(-,N)|R(R,R)|R`, whose own block value is $801/28$. Appendix A gives a
-real 3-vint, of the sibling class `R(-,N)|R|R(R,R)`, with exactly this charge. This gives Theorem 2.
+real 3-vint, of the sibling class `R(-,N)|R|R(R,R)`, with exactly this charge. This gives Theorem 2. Theorem 3 follows in the same way at $b = 10/11$, where the same two
+trees have block value $5879/210$.
+
+The program `bb` uses only blocks with at most 8 edges. At $b = 10/11$ it leaves 636 ordered trees, which `certify.py`
+rechecks exactly with every block, including the 11 with 9 edges. The trees that need a 9-edge block end more than 1
+below $c$, so none of these 11 values is close to deciding the result.
+
+The first version of this note had $c = 283/10$ at $b = 10/11$, from the 662 blocks with at most 8 edges
+(`data/blocks_b1011.tsv`). There the maximum bound was $28.298808\ldots$
 
 **Reproduction.** Both passes were rerun on a second machine from the same inputs. The outputs agreed line by line with the
 recorded logs, apart from timings.
@@ -290,12 +301,15 @@ it wrong. The block data are left exactly as certified.
 **Further cross-checks** (all in this folder).
 - A separately written checker (`checker/`) repeats the whole pass with its own branch codes, matchings, canonical keys
   and chain bonus in long double, and rechecks every tree within $0.05$ of $c$ exactly. Its maximum bound is exactly
-  $801/28$ at $b = 1$ (4 trees in the band) and $121480499834347160211277/4292777952263829128100 = 28.298808\ldots$ at
-  $b = 10/11$ (16 trees in the band), with no tree above $c$.
-- Every block value was computed by at least two programs: all 733 by `blocks/j3fast.py`, and all 733 by the separately
+  $801/28$ at $b = 1$ (4 trees in the band) and exactly $5879/210$ at $b = 10/11$ (35 trees in the band), with no tree
+  above $c$.
+- Every block value at $b = 1$, and every one with at most 8 edges at $b = 10/11$, was computed by at least two programs: all 733 by `blocks/j3fast.py`, and all 733 by the separately
   written `checker/j3mine.py`, which uses its own encoding and enumerates every joint diagonal pattern, without the
   monotonicity argument. The first program `blocks/j3.py` also gives the same values on all 71 blocks at $b = 1$ and on
   69 blocks at $b = 10/11$. There were no mismatches.
+- The 11 blocks with 9 edges at $b = 10/11$ were computed by `blocks/j3fast.py`. A separately written program with its own
+  encoding, which is not in this folder, gives equal values for all 673 blocks, and its own pass over the family gives a
+  maximum of exactly $5879/210$.
 - All 12,600 table rows were recomputed from scratch (`recompute.py tables --all`), with no mismatch.
 - A separately written evaluator matches the program's $\Phi$ (bonus included) on 200 sampled trees at $b = 10/11$ to the
   printed precision.
@@ -308,7 +322,8 @@ it wrong. The block data are left exactly as certified.
 | `data/supp5_canon.tsv` | Table 2: max-support bounds, 1,604 windows with 5 edges (9 points) | 40,736 B | `84908630f62255d9467df982b033f054b304392b81d15063a6c15f36d522a228` |
 | `data/supp6_canon.tsv` | Table 3: max-support bounds, 10,700 windows with 6 edges (10 points) | 315,257 B | `294d3f17f8b10691e9b935f1682ed16562e07e5c673b61d81336d763bea1c645` |
 | `data/blocks_b1.tsv` | 71 block values $M(K)$ at $b = 1$, exact rationals | 4,709 B | `6964f119fde80d4b7c2ee63ca60bf853f8398cc397bca28f0e288780a28d2ba7` |
-| `data/blocks_b1011.tsv` | 662 block values $M(K)$ at $b = 10/11$, exact rationals | 51,213 B | `2063dc395db383c5023c657d259be4ff7218afa90a69d2eada7b8c585e2f156b` |
+| `data/blocks_b1011_v2.tsv` | 673 block values $M(K)$ at $b = 10/11$, exact rationals | 52,359 B | `5c1052bc7792dc2a273a364a32fc41bc3d3bb2e39ca78abafbf9ead8ddf8be88` |
+| `data/blocks_b1011.tsv` | the 662 of these with at most 8 edges (first version, $c = 283/10$) | 51,213 B | `2063dc395db383c5023c657d259be4ff7218afa90a69d2eada7b8c585e2f156b` |
 | `bb.cpp` | exhaustive pass over $F_3$, block mode | 14,790 B | `ada4845791c60ac9df5cebecc01ba5b394b5ddbee2a9483f8e10f116c24e1ea5` |
 | `bbcheck.py` | exact rational evaluator | 5,292 B | `37b0d1c6a4bec8c221c6f9e3226ecad55b443aa88bb5e9411257213ff3d2010e` |
 | `windows.py` | canonical keys (rotation and reflection) | 1,759 B | `119b1ca70b1f5ab56c58731c45657e7df3b76c1b43836e2f6ce9f5f1a78cdf48` |
@@ -350,7 +365,7 @@ Run times on 4 cores: the pass takes 8 s at $b = 10/11$ and 4 s at $b = 1$. Reco
 - the truncation and depth-4 bonus (Lemmas 4.1 and 4.2);
 - the block lemma with exact block maxima (Lemma 5.1);
 - the exhaustive pass;
-- the resulting bound $(283/10)^n$, and Theorem 2.
+- the resulting bound $(5879/210)^n$, and Theorems 2 and 3.
 
 **Literature check** (23 Dec 2026). Sources searched:
 - the works citing [SS] (EJC DOI 10.37236/557) and the 2022 lower-bound paper, 81 records;
@@ -366,8 +381,7 @@ theses, and Semantic Scholar (rate-limited). Not finding a result is not proof t
 **Limits.**
 - With the weights $7 - i$ ($b = 1$), nothing better is possible for this scheme: $801/28$ is the true maximum charge (Theorem 2).
 - At $b = 10/11$, the real 3-vint of Appendix A has charge exactly $5879/210 = 27.995\ldots$. So no analysis of this
-  scheme at $b = 10/11$ can go below $5879/210$. Our $28.3$
-  is $0.305$ above that floor.
+  scheme at $b = 10/11$ can go below $5879/210$, and Theorem 3 reaches this floor.
 - [SS, p. 13] remark that their method bounds the worst 3-vint, while the argument only needs the average charge. Our
   method has the same limitation.
 - Other values of $b$ were not certified.
@@ -385,7 +399,7 @@ theses, and Semantic Scholar (rate-limited). Not finding a result is not proof t
    at 5, 5, 6.
 3. **SAT answers.** Tables 2 and 3 and all block values rely on the SAT solver's UNSAT answers being correct. No proof logs
    (e.g. DRAT) were produced or checked. Mitigations:
-   - two or three different block programs agree on every block (Section 6), one of them written separately with its own
+   - at least two different block programs agree on every block (Section 6), one of them written separately with its own
      encoding and full pattern enumeration;
    - Table 2 agrees with a second method on all 1,604 windows;
    - random real point sets never exceeded a table bound (1 million configurations for Table 2).

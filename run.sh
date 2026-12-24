@@ -22,7 +22,7 @@ $CXX -O3 -std=c++17 -o bb bb.cpp -pthread || fail "compile bb.cpp"
 $CXX -O2 -std=c++17 -o checker/mineblk checker/mineblk.cpp || fail "compile checker/mineblk.cpp"
 
 echo "== 3. certificates (bb.cpp + exact recheck)"
-$PY certify.py data/blocks_b1011.tsv 283 10 ./bb 10/11 > "$TMP/cert_b1011.txt" || { cat "$TMP/cert_b1011.txt"; fail "certify b = 10/11"; }
+$PY certify.py data/blocks_b1011_v2.tsv 5879 210 ./bb 10/11 > "$TMP/cert_b1011.txt" || { cat "$TMP/cert_b1011.txt"; fail "certify b = 10/11"; }
 tail -n 1 "$TMP/cert_b1011.txt"
 $PY certify.py data/blocks_b1.tsv 801 28 ./bb 1 > "$TMP/cert_b1.txt" || { cat "$TMP/cert_b1.txt"; fail "certify b = 1"; }
 tail -n 1 "$TMP/cert_b1.txt"
@@ -36,7 +36,7 @@ check() {  # P Q CP CQ BLOCKS B_LABEL
   grep -q 'bound > c: 0$' "$TMP/re.txt" || fail "checker finds a tree above c at b = $1/$2"
   echo "CERTIFIED (separately written checker) c = $3/$4 at b = $6"
 }
-check 10 11 283 10 data/blocks_b1011.tsv 10/11
+check 10 11 5879 210 data/blocks_b1011_v2.tsv 10/11
 check 1 1 801 28 data/blocks_b1.tsv 1
 
 echo "== 5. Appendix A configuration (exact)"
