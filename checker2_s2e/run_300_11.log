@@ -1,0 +1,19 @@
+fast: S2E block mode C=27.272727: max bound 27.767808742487 at R(N(-,N),N(N,-))|R(N(-,N),N(N,-))|N(N(-,N),N(N,-)); trees with bound > C: 543; trees above C with no block: 6
+trees for the exact recheck: 543   TAB7 rows: 928
+exact: max 300/11 = 27.272727272727
+ordered trees above c: 0 (classes 0); at equality: 10 (classes 5)
+CERTIFIED c = 300/11
+  27.272727272727  =  R|R|R(R,R)  via -
+  27.272727272727  =  R|R(R,R)|R(R,-)  via -
+  27.272727272727  =  R|R(R,R)|R(N,-)  via R(-,N)|R(R,R)|R
+  27.272727272727  =  R|R(R,R)|R(-,R)  via -
+  27.272727272727  =  R|R(R,R)|R(-,N)  via R(-,N)|R|R(R,R)
+  27.272727272727  =  R|R(R,R)|R  via -
+  27.272727272727  =  R|R(R,-)|R(R,R)  via -
+  27.272727272727  =  R|R(N,-)|R(R,R)  via R(-,N)|R|R(R,R)
+  27.272727272727  =  R|R(-,R)|R(R,R)  via -
+  27.272727272727  =  R|R(-,N)|R(R,R)  via R(-,N)|R(R,R)|R
+  26.597508050151  <  R(N,N(N,-))|N(N(-,N),N(N,-))|R(N(-,N),N)  via N(N(-,N),N)|R|R(-,N)
+  26.578322781790  <  R(N,N(N,-))|R(N,N(N,-))|N(N(-,N),N(N,-))  via N(N(-,N),N)|R|R(-,N)
+  26.578322781790  <  R(N,N(N,-))|N(N(-,N),N(N,-))|R(N,N(N,-))  via N(N(-,N),N)|R|R(-,N)
+  26.578322781790  <  R(N(-,N),N)|R(N(-,N),N)|N(N(-,N),N(N,-))  via N(N(-,N),N)|R|R(-,N)

@@ -5,3 +5,6 @@ __pycache__/
 bb_s2e
 checker_s2e/mineblk_s2e
 checker_s2e/out_*
+checker2_s2e/fams2e
+checker2_s2e/logs/
+checker2_s2e/tables/s2e_flat.tsv

@@ -43,8 +43,8 @@ Every picture ends at or below 300/11. Five pictures reach exactly 300/11.
 - All final comparisons are done in exact rational arithmetic. Floating point is used only with a proved error margin.
 - A separately written program (`checker_s2e/`) recomputes the S2E window tables and block values with its own enumeration and evaluation code, repeats the whole pass at 300/11, and rechecks the remaining trees exactly. It finds nothing above 300/11, and the same 10 trees in the same 5 classes at exactly 300/11. It is not separate in every respect: like `blocks/s2emine.py` and `blocks/s2ewin.py`, it takes its description of order types from the version 2 checker (`checker/j3mine.py`).
 - The S2E window values for at most 6 edges (12,600 rows) and all 1,002 S2E block values were each computed by at least two programs, with equal results.
-- The 7-edge window table has 3,185 rows, but only 928 are decisive: with the proved bound in place of the others, the certificate still passes. The 928 were recomputed by `checker_s2e/` and by a second separately written program that is not in this folder: 928 of 928 equal in both.
-- That second program has its own description of order types as well. With it, it recomputed every window value with at most 6 edges that the search uses (4,088 windows), the 928 decisive 7-edge windows and all 1,002 block values, all equal, and it repeated the whole pass at 300/11 from its own data: nothing above 300/11, and the same 5 classes at exactly 300/11.
+- The 7-edge window table has 3,185 rows, but only 928 are decisive: with the proved bound in place of the others, the certificate still passes. The 928 were recomputed by `checker_s2e/` and by a second separately written program, `checker2_s2e/`: 928 of 928 equal in both.
+- That second program (`checker2_s2e/`) has its own description of order types as well, and shares no code or data with the rest of this folder. `sh checker2_s2e/run.sh` runs it (about 4 minutes), and `checker2_s2e/README.md` states exactly what it shares with the main certificate: the definitions, the bound for windows with 7 or more edges, the lists of what to compute, and the SAT solver. With it, it recomputed every window value with at most 6 edges that the search uses (4,088 windows), the 928 decisive 7-edge windows and all 1,002 block values, all equal, and it repeated the whole pass at 300/11 from its own data: nothing above 300/11, and the same 5 classes at exactly 300/11.
 - The point sets in `appendixA/` and `cores/` are checked in exact integer arithmetic.
 - The earlier certificates are kept and still run: 28.3 and 5879/210 at b = 10/11, and 801/28 at b = 1 (the exact limit of Sharir and Sheffer's own weights, attained by `appendixA/`).
 
@@ -74,7 +74,7 @@ The first two are not a simple rescaling: a parameter c in the theorem is optimi
 Requirements:
 - a C++17 compiler: g++ or clang++, including clang with libc++ on macOS;
 - Python 3.8 or later;
-- `pip install python-sat`, needed only by `recompute.py` and to recompute values with `checker_s2e/s2e_aot.py`.
+- `pip install python-sat`, needed only by `recompute.py`, by `checker2_s2e/`, and to recompute values with `checker_s2e/s2e_aot.py`.
 
 One command:
 
@@ -167,6 +167,7 @@ One key in `data/blocks_b1.tsv`, `R(N,N)|R(N,N)|R(-,R)`, is not in canonical for
 | `sh run.sh` (all four certificates, the checkers and the three point sets) | about 5 min |
 | certify, S2E, b = 10/11, c = 300/11 | about 20 s |
 | `checker_s2e/run.sh` (separately written S2E pass and exact recheck) | about 30 s |
+| `checker2_s2e/run.sh` (second separately written S2E pass and exact recheck, one core) | about 4 min |
 | certify, b = 10/11, c = 5879/210 | about 30 s |
 | certify, b = 10/11, c = 283/10 (first version) | 8 s |
 | certify, b = 1 | 4 s |
@@ -192,6 +193,7 @@ Version 3:
 - `data/blocks_s2e_b1011.tsv`: the 1,002 S2E block maxima (key, edges, Phi_K, M_exact, M_float).
 - `blocks/s2ewin.py`, `blocks/s2emine.py`: the SAT programs for the S2E tables and blocks.
 - `checker_s2e/`: the separately written program for version 3.
+- `checker2_s2e/`: a second separately written program for version 3, with its own model of order types.
 - `cores/`: the two point sets of the floor (`core5.cfg`, `core6.cfg`) and their exact verifier (`verify_s2e.py`).
 - `METHOD_S2E.md`, `NOTE_V3.md`.
 
