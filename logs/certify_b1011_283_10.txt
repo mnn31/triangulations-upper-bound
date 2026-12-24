@@ -1,0 +1,17 @@
+# certify b=10/11, c = 283/10 = 28.300000000; git HEAD none
+#   sha256[:16] 4a0f694e97bc489c  data/tab4_canon.tsv
+#   sha256[:16] 84908630f62255d9  data/supp5_canon.tsv
+#   sha256[:16] 294d3f17f8b10691  data/supp6_canon.tsv
+#   sha256[:16] 2063dc395db383c5  data/blocks_b1011.tsv
+#   sha256[:16] ada4845791c60ac9  bb.cpp
+#   sha256[:16] 37b0d1c6a4bec8c2  bbcheck.py
+#   sha256[:16] 119b1ca70b1f5ab5  windows.py
+#   sha256[:16] 1665f4a97bf5528b  certify.py
+# 662 certified blocks read; problems: 0
+# bb: EXACT-FAMILY MAX (double, rounding bound in METHOD.md BB4) = 32.449222190   trees within 1e-5 of or above target 28.3000: 1159021   time 14.1s
+# bb: UNFIXABLE by any caps on 7+ edge windows (best case still > target): 56 trees; worst best-case 29.700444  R(-,N) | R(N,-) | R(R,R)
+# bb: BLOCKS (current caps): trees still above target 0; worst -1000000000000000000.000000  - | - | -
+# bb: BLOCKS + ideal caps on 7+ windows: trees still above target 0; worst -1000000000000000000.000000  - | - | -
+# remainder (bc >= c - 1e-5): 0 ordered trees
+# exact failures: 0
+CERTIFIED c = 283/10 at b = 10/11

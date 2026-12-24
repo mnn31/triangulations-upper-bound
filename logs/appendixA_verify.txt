@@ -1,0 +1,9 @@
+flip-tree: R(N,-)|R(R,R)|R (6 edges)
+b = 1: charge = 801/28 = 28.607142857
+b = 10/11: charge = 5879/210 = 27.995238095
+supports of non-all-rigid windows by edge count:
+  2 edges: [3]
+  3 edges: [4, 4]
+  4 edges: [5, 5, 6]
+  5 edges: [7, 8, 8]
+  6 edges: [12]

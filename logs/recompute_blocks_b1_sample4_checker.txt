@@ -1,0 +1,6 @@
+# blocks: data/blocks_b1.tsv, b = 1, solver checker/j3mine.py, 4 of 71 rows, seed 3
+OK  	R(N,R)|R(N,R)|R	M = 386219/14280 = 27.046148459	1s
+OK  	R(-,N)|R(N,R)|R(N,-)	M = 122119139/4529448 = 26.961152661	2s
+OK  	R(-,N)|R(N,R)|R(R,N)	M = 11030040985501/424411875888 = 25.989001751	4s
+OK  	R(N,N)|R(N,N)|R(N,N)	M = 748699263215095463580385170097/29862194758455804343254976320 = 25.071809667	445s
+# 4 rows recomputed, 0 mismatches, 445s wall on 4 processes
