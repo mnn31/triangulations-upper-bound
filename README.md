@@ -21,6 +21,19 @@ We make two changes:
 
 **A side result.** With Sharir and Sheffer's own weights (b = 1), the largest weight any point can receive is exactly 801/28 = 28.607... This is the value of their example (their Figure 20). An explicit integer point set with this charge is in `appendixA/`. So 801/28 is the limit of their method with those weights.
 
+**Consequences for other plane graphs.** Several published bounds are proved from tr(n) < 30^n. With 5879/210 in place of 30, the same theorems give, up to polynomial factors:
+
+| crossing-free straight-line graphs on n points | published | now | theorem used |
+|---|---|---|---|
+| all plane graphs | 187.53^n | 176.62^n | arXiv 1209.0194, Thm 2.9 |
+| connected plane graphs | 186.46^n | 175.60^n | arXiv 1209.0194, Cor 2.13 |
+| spanning trees | 141.07^n | 131.64^n | arXiv 1012.0591, Thm 3.2 |
+| pseudo-triangulations | 120^n | 111.99^n | arXiv 1210.7126, Thm 2.4 |
+| pointed pseudo-triangulations | 89.1^n | 83.14^n | arXiv 1210.7126, Thm 5.3 |
+| spanning cycles | 54.55^n | 50.90^n | arXiv 1109.5596, Thm 5.5 |
+
+The first two are not a simple rescaling: a parameter c in the theorem is optimised again. `corollaries.py` reproduces the published values and computes the new ones. The published bound for cycle-free graphs (160.55^n) also uses 30^n, but we could not reproduce its constant exactly, so we do not state a new value. These bounds rest on the bound above, so they are not peer reviewed either.
+
 **Limits.** At b = 10/11 the same explicit point set receives exactly 5879/210. So this value is the exact maximum at b = 10/11, and the method cannot go lower at that b. We have not certified other values of b. To get much lower, one must bound the *average* weight rather than the worst case, as Sharir and Sheffer already noted.
 
 **Trust.**
@@ -135,6 +148,7 @@ One key in `data/blocks_b1.tsv`, `R(N,N)|R(N,N)|R(-,R)`, is not in canonical for
 - `certify.py`: the certificate driver.
 - `recompute.py`: recomputes the tables and the block maxima.
 - `data/tab4_canon.tsv`, `data/supp5_canon.tsv`, `data/supp6_canon.tsv`: support bounds for windows with at most 6 edges (key, min, max).
+- `corollaries.py`: bounds for other plane graphs (see "Consequences" above).
 - `data/blocks_b1011_v2.tsv` (673 rows; the 662 rows of `data/blocks_b1011.tsv` plus 11 blocks with 9 edges), `data/blocks_b1.tsv` (71 rows): block maxima (key, edges, Phi_K, M_exact, M_float).
 - `blocks/`: the SAT programs.
   - `j3.py`, `j3fast.py`: block maxima.
