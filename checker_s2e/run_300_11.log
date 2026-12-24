@@ -1,0 +1,37 @@
+mineblk_s2e.cpp: OK
+recheck_s2e.py: OK
+s2e_aot.py: OK
+check_tables.py: OK
+check_blocks.py: OK
+paths.py: OK
+j3mine.py: OK
+check_q1_maxsupp.py: OK
+data_s2e/s2e_tab.tsv: OK
+data_s2e/s2e_tab7.tsv: OK
+blocks_s2e_mine.tsv: OK
+README.md: OK
+.gitignore: OK
+7-edge table rows 928
+branches 723 J 4
+small windows 23819
+7-edge corrections 5466
+blocks read 1002, ordered images 5858
+b=10/11 J=4 triples 126239174
+BLOCK MODE c=300/11: trees with Phi > c - 1e-4: 21844; max bound 27.272727272728 on R|R(R,R)|R; trees with bound > c - 0.05: 10
+29.741103946380	R(N,N)|R(N,N)|R(N,N)
+29.722160446149	R(N,N)|R(N,N(N,-))|R(N,N)
+29.722160446149	R(N,N)|R(N,N)|R(N,N(N,-))
+29.722160446149	R(N,N)|R(N,N)|R(N(-,N),N)
+29.722160446149	R(N,N)|R(N(-,N),N)|R(N,N)
+EQUAL R|R|R(R,R) -
+EQUAL R|R(R,-)|R(R,R) -
+EQUAL R|R(N,-)|R(R,R) R(-,N)|R|R(R,R)
+EQUAL R|R(-,R)|R(R,R) -
+EQUAL R|R(R,R)|R -
+EQUAL R|R(R,R)|R(R,-) -
+EQUAL R|R(R,R)|R(N,-) R(-,N)|R(R,R)|R
+EQUAL R|R(R,R)|R(-,R) -
+EQUAL R|R(R,R)|R(-,N) R(-,N)|R|R(R,R)
+EQUAL R|R(-,N)|R(R,R) R(-,N)|R(R,R)|R
+b=10/11 c=300/11: trees rechecked 10; exact worst bound 27.272727272727 on R|R|R(R,R) (block -); bound > c: 0
+CERTIFIED (separately written S2E checker) c = 300/11 at b = 10/11

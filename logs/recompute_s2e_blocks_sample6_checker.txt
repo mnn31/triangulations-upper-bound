@@ -1,0 +1,8 @@
+# s2e-blocks: data/blocks_s2e_b1011.tsv, b = 10/11, solver checker_s2e/s2e_aot.py, 6 of 1002 rows, seed 1
+OK  	R(-,N)|R(R,-)|R(R,N)	M = 52823107/2042040 = 25.867812090	1s
+OK  	-|-|N(N(R,R),N)	M = 792/91 = 8.703296703	0s
+OK  	-|N(-,N(N,-))|R(-,R)	M = 1590/121 = 13.140495868	0s
+OK  	-|N(-,N(N,-))|R(N,R)	M = 35557/2420 = 14.692975207	3s
+OK  	-|-|N(N(-,R),N(N,N))	M = 309381253/35366562 = 8.747846426	3s
+OK  	R(-,N)|R(N,N)|R(N,N)	M = 2019172352269/79645866300 = 25.351878837	113s
+# 6 rows recomputed, 0 mismatches, 116s wall on 2 processes

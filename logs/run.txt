@@ -1,18 +1,34 @@
 == 1. file hashes
-all 42 files match SHA256SUMS
+all 80 files match SHA256SUMS
 == 2. compile
-== 3. certificates (bb.cpp + exact recheck)
+== 3. certificates (search + exact recheck)
+CERTIFIED c = 300/11 at b = 10/11
+  attains 300/11 exactly: R(-,N)|R(R,R)|R
+  attains 300/11 exactly: R(-,N)|R|R(R,R)
+  attains 300/11 exactly: R(-,R)|R(R,R)|R
+  attains 300/11 exactly: R(-,R)|R|R(R,R)
+  attains 300/11 exactly: R(R,R)|R|R
 CERTIFIED c = 5879/210 at b = 10/11
+CERTIFIED c = 283/10 at b = 10/11
 CERTIFIED c = 801/28 at b = 1
-== 4. separately written checker (checker/mineblk.cpp + checker/recheck.py)
+== 4. separately written checkers
 BLOCK MODE c=5879/210: trees with Phi > c - 1e-4: 1488547; max bound 27.995238095239 on R|R(N,-)|R(R,R); trees with bound > c - 0.05: 35
 b=10/11 c=5879/210: trees rechecked 35; exact worst bound 5879/210 = 27.995238095238 on R|R(N,-)|R(R,R) (block R(-,N)|R|R(R,R)); bound > c: 0
 CERTIFIED (separately written checker) c = 5879/210 at b = 10/11
 BLOCK MODE c=801/28: trees with Phi > c - 1e-4: 168430; max bound 28.607142857144 on R|R(N,-)|R(R,R); trees with bound > c - 0.05: 4
 b=1 c=801/28: trees rechecked 4; exact worst bound 801/28 = 28.607142857143 on R|R(N,-)|R(R,R) (block R(-,N)|R|R(R,R)); bound > c: 0
 CERTIFIED (separately written checker) c = 801/28 at b = 1
+EQUAL R|R(-,N)|R(R,R) R(-,N)|R(R,R)|R
+b=10/11 c=300/11: trees rechecked 10; exact worst bound 27.272727272727 on R|R|R(R,R) (block -); bound > c: 0
+CERTIFIED (separately written S2E checker) c = 300/11 at b = 10/11
 == 5. Appendix A configuration (exact)
 b = 1: charge = 801/28 = 28.607142857
 b = 10/11: charge = 5879/210 = 27.995238095
-VERIFIED Appendix A: charge 801/28 at b = 1 and 5879/210 at b = 10/11
-== all checks passed in 76 s
+VERIFIED Appendix A: charge 801/28 at b = 1 and 5879/210 at b = 10/11 (uniform split)
+== 6. the floor 300/11: two explicit point sets (exact)
+flip-tree: R(R,R)|R|R (5 edges)
+b = 10/11: uniform charge = 300/11 = 27.272727273; S2E charge = 300/11 = 27.272727273
+flip-tree: R(R,R)|R(R,-)|R (6 edges)
+b = 10/11: uniform charge = 300/11 = 27.272727273; S2E charge = 300/11 = 27.272727273
+VERIFIED: both configurations have a 3-vint with charge exactly 300/11 at b = 10/11 under every split
+== all checks passed in 312 s

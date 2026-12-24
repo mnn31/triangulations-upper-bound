@@ -1,6 +1,7 @@
 """Upper bounds for other plane graphs on n points that follow from tr(n) <= tau^n.
 Standard library only. Formulas and input constants are those of the cited papers.
-First reproduces the published bases at tau = 30, then prints them at tau = 5879/210.
+First reproduces the published bases at tau = 30, then prints them at tau = 5879/210 (version 2) and tau = 300/11
+(version 3).
 usage: python3 corollaries.py"""
 import math
 
@@ -28,7 +29,7 @@ PPT = (5/6)**(5/6) * (8/3)**(8/3) * 3**(5/6) / (5/2)**(5/2)   # arXiv 1210.7126,
 
 if __name__ == "__main__":
     assert abs(B(19 / 12) - 4 * math.sqrt(3)) < 1e-9      # value stated in the literature: 6.9283
-    for name, tau in (("30", 30.0), ("5879/210", 5879 / 210)):
+    for name, tau in (("30", 30.0), ("5879/210", 5879 / 210), ("300/11", 300 / 11)):
         print(f"tau = {name}")
         for lab, r in (("spanning trees", ST), ("spanning cycles", SC), ("pseudo-triangulations", PT), ("pointed pseudo-triangulations", PPT)):
             print(f"  {lab:32s} {r * tau:.5f}  rounded up {up2(r * tau):.2f}")

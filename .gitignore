@@ -2,3 +2,6 @@ bb
 checker/mineblk
 checker/out_*
 __pycache__/
+bb_s2e
+checker_s2e/mineblk_s2e
+checker_s2e/out_*

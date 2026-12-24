@@ -1,0 +1,6 @@
+flip-tree: R(R,R)|R|R (5 edges)
+b = 10/11: uniform charge = 300/11 = 27.272727273; S2E charge = 300/11 = 27.272727273
+b = 1: uniform charge = 28 = 28.000000000; S2E charge = 28 = 28.000000000
+flip-tree: R(R,R)|R(R,-)|R (6 edges)
+b = 10/11: uniform charge = 300/11 = 27.272727273; S2E charge = 300/11 = 27.272727273
+b = 1: uniform charge = 27 = 27.000000000; S2E charge = 27 = 27.000000000

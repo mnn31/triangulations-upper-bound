@@ -1,51 +1,71 @@
-# Counting triangulations: a new upper bound of (5879/210)^n, below 28^n
+# Counting triangulations: a new upper bound of (300/11)^n
 
-**Status.** This is a computer-assisted proof. It has not been peer reviewed. The SAT-solver answers it relies on (the support tables and the block maxima) come without proof logs. Everything needed to rerun the computation is in this folder.
+**Status.** This is a computer-assisted proof. It has not been peer reviewed. The SAT-solver answers it relies on (the window tables and the block maxima) come without proof logs. Everything needed to rerun the computation is in this folder.
 
 Author: Manan Gupta, 24 December 2026. Search and verification assisted with Claude (Anthropic).
 
-**What is proved.** Take n points in the plane, no three on a line. A triangulation splits their convex hull into triangles with corners at the points. The number of triangulations depends on the points, but it is at most **(5879/210)^n**, for every n ≥ 1, where 5879/210 = 27.99523...
+**What is proved.** Take n points in the plane, no three on a line. A triangulation splits their convex hull into triangles with corners at the points. The number of triangulations depends on the points, but it is at most **(300/11)^n**, for every n ≥ 1, where 300/11 = 27.2727...
 
-The previous best bound was 30^n, by Sharir and Sheffer (2011). The best known lower bound is about 9.08^n, so the true growth rate is still far from settled.
+The previous bounds were 30^n (Sharir and Sheffer, 2011) and, in the earlier versions of this folder, 28.3^n and then (5879/210)^n = 27.9952...^n. The best known lower bound is about 9.08^n, so the true growth rate is still far from settled.
 
-**How.** We keep Sharir and Sheffer's method:
-- each point of each triangulation sends weight to triangulations in which that point has only three neighbours;
+## What changed since 5879/210
+
+Sharir and Sheffer's method:
+- each point of each triangulation sends a weight to the triangulations in which that point has only three neighbours;
 - if no such "degree-3" point ever receives more than c, there are at most c^n triangulations.
 
-We make two changes:
-1. **The weights.** A point with i neighbours sends 1 + b(6 - i), where Sharir and Sheffer used 7 - i (that is, b = 1). We take b = 10/11.
-2. **The case analysis.** Sharir and Sheffer bounded the weight received by hand. We replace that with an exhaustive computer check:
-   - every possible local picture is examined: a labelled tree of depth 3, about 126 million of them up to rotation;
-   - each is bounded using exact tables of how many ways small polygons can be triangulated;
-   - some small pictures ("blocks") are maximised exactly, as a whole.
+The weights are as in version 2: a point with i neighbours sends 1 + b(6 - i), with b = 10/11.
 
-**A side result.** With Sharir and Sheffer's own weights (b = 1), the largest weight any point can receive is exactly 801/28 = 28.607... This is the value of their example (their Figure 20). An explicit integer point set with this charge is in `appendixA/`. So 801/28 is the limit of their method with those weights.
+**The new idea: send the weight unevenly.** Versions 1 and 2, like Sharir and Sheffer, split each point's weight evenly among the triangulations it reaches. The counting argument works for any split whose shares add up to 1. Version 3 uses a split we call S2E:
+- in each target triangulation, count the diagonals that cannot be flipped (rigid diagonals);
+- a positive weight goes mostly to triangulations with few rigid diagonals, a negative weight mostly to those with many (shares proportional to 2^(-rigid) and 2^(+rigid) respectively).
 
-**Consequences for other plane graphs.** Several published bounds are proved from tr(n) < 30^n. With 5879/210 in place of 30, the same theorems give, up to polynomial factors:
+The worst case under the even split, the configuration of Appendix A with charge 5879/210, receives only 27.03 under S2E.
 
-| crossing-free straight-line graphs on n points | published | now | theorem used |
-|---|---|---|---|
-| all plane graphs | 187.53^n | 176.62^n | arXiv 1209.0194, Thm 2.9 |
-| connected plane graphs | 186.46^n | 175.60^n | arXiv 1209.0194, Cor 2.13 |
-| spanning trees | 141.07^n | 131.64^n | arXiv 1012.0591, Thm 3.2 |
-| pseudo-triangulations | 120^n | 111.99^n | arXiv 1210.7126, Thm 2.4 |
-| pointed pseudo-triangulations | 89.1^n | 83.14^n | arXiv 1210.7126, Thm 5.3 |
-| spanning cycles | 54.55^n | 50.90^n | arXiv 1109.5596, Thm 5.5 |
+**The check.** It is the same exhaustive computer check as in version 2, with the window values recomputed for S2E:
+- every local picture is examined: a labelled tree of depth 3, about 126 million of them up to rotation;
+- each is bounded using exact tables of the largest S2E term over all order types, for windows with up to 7 edges, and a proved bound beyond;
+- 1,002 small pictures ("blocks") are maximised exactly, as a whole.
 
-The first two are not a simple rescaling: a parameter c in the theorem is optimised again. `corollaries.py` reproduces the published values and computes the new ones. The published bound for cycle-free graphs (160.55^n) also uses 30^n, but we could not reproduce its constant exactly, so we do not state a new value. These bounds rest on the bound above, so they are not peer reviewed either.
+Every picture ends at or below 300/11. Five pictures reach exactly 300/11.
 
-**Limits.** At b = 10/11 the same explicit point set receives exactly 5879/210. So this value is the exact maximum at b = 10/11, and the method cannot go lower at that b. We have not certified other values of b. To get much lower, one must bound the *average* weight rather than the worst case, as Sharir and Sheffer already noted.
+## Limits
 
-**Trust.**
+**300/11 is the end of this method.** For every b and every split whose shares add up to 1, some degree-3 point receives at least max(20 + 8b, 30 - 3b), which is at least 300/11, with equality only at b = 10/11. The reason is two small pictures in which every flip is blocked, so that the split does not matter. Explicit integer point sets for both are in `cores/`, and their charge is checked exactly: 300/11 at b = 10/11 under both splits. So no choice of b and no split in this family can give a bound below 300/11. Going lower needs a different idea, for example bounding the *average* weight a point receives rather than the worst case, as Sharir and Sheffer already noted.
+
+**What is not yet done.**
+- Proof logs for the SAT-solver steps. Agreement between programs with different encodings is strong evidence, but it is not a proof log.
+- An interval-arithmetic rerun of the floating-point pass. The pass uses a proved rounding margin, and every tree it does not clear by 1e-5 is rechecked in exact rational arithmetic.
+- In version 2, 6 of the 11 blocks with 9 edges have been recomputed by the separately written program `checker/j3mine.py` (equal); the other 5 have not been recomputed with it. All 11 were computed by `blocks/j3fast.py` and by a separately written program that is not in this folder, with equal results. The list is in `logs/recompute_blocks_b1011_v2_9edge_checker.txt`. Version 3 does not use these blocks.
+
+## Trust
+
 - All final comparisons are done in exact rational arithmetic. Floating point is used only with a proved error margin.
-- A separately written checker (`checker/`) repeats the whole pass and finds the same maximum: exactly 801/28 at b = 1, and exactly 5879/210 at b = 10/11.
-- Every block value with at most 8 edges at b = 10/11, and every one at b = 1, was computed by at least two of the programs in this folder. The 11 blocks with 9 edges at b = 10/11 were computed by `blocks/j3fast.py`, and by a separately written program that is not in this folder, with equal results. All 11 are needed, but every tree that relies on one ends at least 1.4 below the bound.
-- The explicit point set of Appendix A is checked in exact integer arithmetic.
-- Not yet done: proof logs for the SAT-solver steps, and an interval-arithmetic rerun of the floating-point pass.
+- A separately written program (`checker_s2e/`) recomputes the S2E window tables and block values with its own enumeration and evaluation code, repeats the whole pass at 300/11, and rechecks the remaining trees exactly. It finds nothing above 300/11, and the same 10 trees in the same 5 classes at exactly 300/11. It is not separate in every respect: like `blocks/s2emine.py` and `blocks/s2ewin.py`, it takes its description of order types from the version 2 checker (`checker/j3mine.py`).
+- The S2E window values for at most 6 edges (12,600 rows) and all 1,002 S2E block values were each computed by at least two programs, with equal results.
+- The 7-edge window table has 3,185 rows, but only 928 are decisive: with the proved bound in place of the others, the certificate still passes. The 928 were recomputed by `checker_s2e/` and by a second separately written program that is not in this folder: 928 of 928 equal in both.
+- That second program has its own description of order types as well. With it, it recomputed every window value with at most 6 edges that the search uses (4,088 windows), the 928 decisive 7-edge windows and all 1,002 block values, all equal, and it repeated the whole pass at 300/11 from its own data: nothing above 300/11, and the same 5 classes at exactly 300/11.
+- The point sets in `appendixA/` and `cores/` are checked in exact integer arithmetic.
+- The earlier certificates are kept and still run: 28.3 and 5879/210 at b = 10/11, and 801/28 at b = 1 (the exact limit of Sharir and Sheffer's own weights, attained by `appendixA/`).
 
-NOTE.md gives the full argument, the list of open checks and the literature check. METHOD.md describes each program and the lemma it relies on.
+NOTE_V3.md gives the argument for version 3, and NOTE.md the argument for versions 1 and 2. METHOD_S2E.md describes the version 3 programs; METHOD.md describes the rest.
 
 Reference: M. Sharir and A. Sheffer, *Counting triangulations of planar point sets*, Electron. J. Combin. 18(1) (2011), #P70, arXiv:0911.3352.
+
+## Consequences for other plane graphs
+
+Several published bounds are proved from tr(n) < 30^n. With 300/11 in place of 30, the same theorems give, up to polynomial factors:
+
+| crossing-free straight-line graphs on n points | published | version 2 (5879/210) | version 3 (300/11) | theorem used |
+|---|---|---|---|---|
+| all plane graphs | 187.53^n | 176.62^n | 172.67^n | arXiv 1209.0194, Thm 2.9 |
+| connected plane graphs | 186.46^n | 175.60^n | 171.66^n | arXiv 1209.0194, Cor 2.13 |
+| spanning trees | 141.07^n | 131.64^n | 128.25^n | arXiv 1012.0591, Thm 3.2 |
+| pseudo-triangulations | 120^n | 111.99^n | 109.10^n | arXiv 1210.7126, Thm 2.4 |
+| pointed pseudo-triangulations | 89.1^n | 83.14^n | 80.99^n | arXiv 1210.7126, Thm 5.3 |
+| spanning cycles | 54.55^n | 50.90^n | 49.59^n | arXiv 1109.5596, Thm 5.5 |
+
+The first two are not a simple rescaling: a parameter c in the theorem is optimised again. `corollaries.py` reproduces the published values and computes the new ones. The published bound for cycle-free graphs (160.55^n) also uses 30^n, but we could not reproduce its constant exactly, so we do not state a new value. These bounds rest on the bound above, so they are not peer reviewed either.
 
 ---
 
@@ -54,7 +74,7 @@ Reference: M. Sharir and A. Sheffer, *Counting triangulations of planar point se
 Requirements:
 - a C++17 compiler: g++ or clang++, including clang with libc++ on macOS;
 - Python 3.8 or later;
-- `pip install python-sat`, needed only by `recompute.py`.
+- `pip install python-sat`, needed only by `recompute.py` and to recompute values with `checker_s2e/s2e_aot.py`.
 
 One command:
 
@@ -62,9 +82,27 @@ One command:
 sh run.sh
 ```
 
-It checks every file against `SHA256SUMS`, compiles `bb.cpp` and `checker/mineblk.cpp`, runs both certificates, runs the separately written checker on both, and verifies the Appendix A configuration. It prints one CERTIFIED or VERIFIED line per check and stops at the first failure. It takes 1 to 4 minutes, depending on the machine (76 s in the log). The expected output is in `logs/run.txt`.
+It checks every file against `SHA256SUMS`, compiles the programs, runs the four certificates (300/11 under S2E; 5879/210 and 28.3 at b = 10/11; 801/28 at b = 1), runs the separately written checkers, and verifies the three explicit point sets. It prints one CERTIFIED or VERIFIED line per check and stops at the first failure. The expected output is in `logs/run.txt`.
 
-The steps can also be run by hand:
+The version 3 certificate by hand:
+
+```bash
+c++ -O3 -std=c++17 -DSM=7 -o bb_s2e bb_s2e.cpp -pthread
+```
+```bash
+python3 certify_s2e.py data/blocks_s2e_b1011.tsv 300 11 ./bb_s2e 10/11
+```
+
+The two point sets of the floor:
+
+```bash
+python3 cores/verify_s2e.py cores/core5.cfg 10/11 1
+```
+```bash
+python3 cores/verify_s2e.py cores/core6.cfg 10/11 1
+```
+
+The earlier versions, unchanged:
 
 ```bash
 c++ -O3 -std=c++17 -o bb bb.cpp -pthread
@@ -75,91 +113,98 @@ python3 certify.py data/blocks_b1011_v2.tsv 5879 210 ./bb 10/11
 ```bash
 python3 certify.py data/blocks_b1.tsv 801 28 ./bb 1
 ```
-
-The first version of this result, 28.3^n (24 December 2026), used only the 662 blocks with at most 8 edges. It can still be checked:
-
 ```bash
 python3 certify.py data/blocks_b1011.tsv 283 10 ./bb 10/11
 ```
 
-`certify.py` works as follows:
+`certify_s2e.py` works like `certify.py`:
 1. It checks every block row: Phi_K is recomputed exactly, and the decimal M is checked against the exact rational M.
-2. It runs bb over all of F_3 with every block.
-3. It rechecks exactly, in rationals, every tree that bb does not clear by a margin of 1e-5.
-4. It fails if any tree's bound exceeds c.
-
-Each run works in its own temporary directory. bb writes b, the target and the row count at the end of the remainder file, and certify.py stops unless these match its own run, so runs can safely be done at the same time.
+2. It runs bb_s2e over all of F_3 with every block.
+3. It rechecks exactly, in rationals, every tree that bb_s2e does not clear by a margin of 1e-5.
+4. It fails if any tree's bound exceeds c, and lists the trees whose bound equals c.
 
 ## Recomputing the inputs from scratch
-A row passes only if the recomputed value equals the shipped one exactly.
 
-Support tables, all 12,600 rows:
+A row passes only if the recomputed value equals the shipped one exactly. `--sample N` picks N random rows (the seed is printed; `--seed S` repeats a run), `--all` takes every row, `--edges E` keeps the rows with E edges, and `--procs P` sets the number of processes.
+
+S2E window tables (`s2e/`, 15,785 rows):
+```bash
+python3 recompute.py s2e-tables --sample 50
+```
+```bash
+python3 recompute.py s2e-tables --all
+```
+
+S2E block maxima:
+```bash
+python3 recompute.py s2e-blocks data/blocks_s2e_b1011.tsv 10 11 --sample 20
+```
+```bash
+python3 recompute.py s2e-blocks data/blocks_s2e_b1011.tsv 10 11 --all
+```
+
+For both, the default programs are `blocks/s2ewin.py` and `blocks/s2emine.py`; `--checker` uses the separately written program `checker_s2e/s2e_aot.py` instead.
+
+Version 2 inputs, as before:
 ```bash
 python3 recompute.py tables --all
 ```
-
-Support tables, a random sample (the seed is printed; `--seed S` repeats a run):
-```bash
-python3 recompute.py tables --sample 200
-```
-
-Block maxima, a random sample:
 ```bash
 python3 recompute.py blocks data/blocks_b1011.tsv 10 11 --sample 20
 ```
-
-Block maxima, every row at b = 1:
 ```bash
 python3 recompute.py blocks data/blocks_b1.tsv 1 1 --all
 ```
 
-Block maxima, every row at b = 10/11:
-```bash
-python3 recompute.py blocks data/blocks_b1011.tsv 10 11 --all
-```
-
-The default solver is `blocks/j3fast.py`. Two options select another solver:
-- `--ref`: `blocks/j3.py`, the first program;
-- `--checker`: `checker/j3mine.py`, the separately written program. It uses its own encoding and enumerates every joint pattern.
-
-`--procs P` sets the number of processes.
+For the version 2 blocks the default solver is `blocks/j3fast.py`; `--ref` selects `blocks/j3.py` and `--checker` the separately written `checker/j3mine.py`.
 
 One key in `data/blocks_b1.tsv`, `R(N,N)|R(N,N)|R(-,R)`, is not in canonical form (the canonical form is `R(-,R)|R(N,N)|R(N,N)`). Neither bb, certify.py nor the checker matches it, so that block is unused. This is harmless: an unused block can only weaken the bound. The block data are left exactly as certified.
 
-## Measured run times (Linux, 4 cores)
+## Measured run times (Linux, 4 cores; the recompute samples ran with 2 processes)
+
 | step | time |
 |---|---|
-| `sh run.sh` (both main certificates, the checker and Appendix A) | 1 to 4 min |
+| `sh run.sh` (all four certificates, the checkers and the three point sets) | about 5 min |
+| certify, S2E, b = 10/11, c = 300/11 | about 20 s |
+| `checker_s2e/run.sh` (separately written S2E pass and exact recheck) | about 30 s |
 | certify, b = 10/11, c = 5879/210 | about 30 s |
 | certify, b = 10/11, c = 283/10 (first version) | 8 s |
 | certify, b = 1 | 4 s |
-| checker pass, each b | about 1 min |
+| checker pass, each b (versions 1 and 2) | about 1 min |
+| `cores/verify_s2e.py`, both point sets | under 1 s |
+| `recompute.py s2e-tables --sample 50` (2 processes) | 39 s |
+| `recompute.py s2e-tables --sample 20 --checker` (2 processes) | 15 s |
+| `recompute.py s2e-blocks --sample 20` (2 processes) | 109 s |
+| `recompute.py s2e-blocks --sample 6 --checker` (2 processes) | 116 s |
 | `recompute.py tables --all` (12,600 rows) | 3.6 min |
 | `recompute.py blocks --all`, b = 1 (71 rows, j3fast) | 56 s |
 | `recompute.py blocks --all`, b = 10/11 (662 rows, at most 8 edges, j3fast) | 20 min |
-| `recompute.py blocks --sample 6`, b = 10/11, `--ref` | 3 to 4 min |
-| `recompute.py blocks --sample 4`, b = 1, `--checker` (includes the 9-edge block) | about 7.5 min |
+
+Logs of the version 3 runs: `logs/certify_s2e_300_11.txt`, `logs/checker_s2e_300_11.txt`, `logs/cores_verify.txt`, `logs/recompute_s2e_*.txt`.
 
 ## Files
-- `run.sh`: the one-command check.
-- `bb.cpp`: exhaustive maximiser of the per-window bound over F_3, with block mode.
-- `bbcheck.py`: exact rational evaluator of Phi(T) and Phi_K.
-- `windows.py`: canonical keys under rotation and reflection.
-- `certify.py`: the certificate driver.
-- `recompute.py`: recomputes the tables and the block maxima.
-- `data/tab4_canon.tsv`, `data/supp5_canon.tsv`, `data/supp6_canon.tsv`: support bounds for windows with at most 6 edges (key, min, max).
-- `corollaries.py`: bounds for other plane graphs (see "Consequences" above).
-- `data/blocks_b1011_v2.tsv` (673 rows; the 662 rows of `data/blocks_b1011.tsv` plus 11 blocks with 9 edges), `data/blocks_b1.tsv` (71 rows): block maxima (key, edges, Phi_K, M_exact, M_float).
-- `blocks/`: the SAT programs.
-  - `j3.py`, `j3fast.py`: block maxima.
-  - `minsupp.py`, `q1.py`: tables.
-  - `chiro.py`: chirotope axioms.
-  - `rbits.py`: root reflex bits, used by j3fast.
-- `checker/`: the separately written checker.
-  - `mineblk.cpp`: whole-family pass.
-  - `recheck.py`, `exact.py`: exact recheck.
-  - `j3mine.py`, `check_q1_maxsupp.py`: block maxima.
-- `appendixA/`: the explicit configuration (`appendixA.cfg`) and its exact verifier (`verify_cfg.py`).
+
+Version 3:
+- `bb_s2e.cpp`: bb.cpp with the S2E window values (compile with `-DSM=7`).
+- `phi_s2e.py`: exact rational evaluator of Phi(T) and Phi_K under S2E.
+- `certify_s2e.py`: the version 3 certificate driver.
+- `s2e/s2e_tab4.tsv` to `s2e_tab7.tsv`: exact S2E window maxima at b = 10/11 (296, 1,604, 10,700 and 3,185 rows).
+- `data/blocks_s2e_b1011.tsv`: the 1,002 S2E block maxima (key, edges, Phi_K, M_exact, M_float).
+- `blocks/s2ewin.py`, `blocks/s2emine.py`: the SAT programs for the S2E tables and blocks.
+- `checker_s2e/`: the separately written program for version 3.
+- `cores/`: the two point sets of the floor (`core5.cfg`, `core6.cfg`) and their exact verifier (`verify_s2e.py`).
+- `METHOD_S2E.md`, `NOTE_V3.md`.
+
+Versions 1 and 2 (unchanged):
+- `bb.cpp`, `bbcheck.py`, `windows.py`, `certify.py`: the uniform-split certificate.
+- `data/tab4_canon.tsv`, `data/supp5_canon.tsv`, `data/supp6_canon.tsv`: support bounds for windows with at most 6 edges.
+- `data/blocks_b1011_v2.tsv` (673 rows), `data/blocks_b1011.tsv` (662 rows, version 1), `data/blocks_b1.tsv` (71 rows): block maxima.
+- `blocks/`: `j3.py`, `j3fast.py` (block maxima), `minsupp.py`, `q1.py` (tables), `chiro.py`, `rbits.py`.
+- `checker/`: the separately written checker for versions 1 and 2.
+- `appendixA/`: the explicit configuration with charge 801/28 at b = 1 and 5879/210 at b = 10/11, and its exact verifier.
+- `NOTE.md`, `METHOD.md`.
+
+Both:
+- `run.sh`: the one-command check. `recompute.py`: recomputes the inputs. `corollaries.py`: bounds for other plane graphs.
 - `logs/`: outputs of the runs listed above.
-- `NOTE.md`: the argument. `METHOD.md`: program notes.
 - `SHA256SUMS`: hashes of every file except itself.

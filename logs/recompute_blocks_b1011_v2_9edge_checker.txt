@@ -1,0 +1,15 @@
+# Version 2, the 11 blocks with 9 edges at b = 10/11, recomputed with the separately written program checker/j3mine.py
+# (python3 recompute.py blocks data/blocks_b1011_v2.tsv 10 11 --edges 9 --all --checker). A row takes 4 minutes to 1.5 hours on one core.
+# Done: 6 of 11, all OK (equal to M_exact in data/blocks_b1011_v2.tsv). Not yet done: the 5 keys listed at the end.
+OK  	R(-,N(-,R))|R(-,N(R,-))|R(N(-,R),-)	M = 898653086637789181693/39988826240825662200 = 22.472604753	1721s
+OK  	R(-,N(R,-))|R(-,N(R,R))|R(N,-)	M = 8631416457120168506643109/377701839043513638053400 = 22.852460764	4473s
+OK  	R(-,N(R,R))|R(N,N)|R(N,-)	M = 1620324530351354679706352791/65874586975212346824893400 = 24.597111037	3420s
+OK  	R(-,N(-,R))|R(-,N(-,R))|R(-,N(R,-))	M = 1025582745078643307/45801819318134880 = 22.391746886	5297s
+OK  	R(-,N(-,R))|R(N(-,R),-)|R(R,R)	M = 127981915540800439/4881189451238100 = 26.219411645	225s
+OK  	R(-,N(-,R))|R(N(-,R),-)|R(-,N(N,-))	M = 11120110166562594822205025623/487828034906033250893267650 = 22.795143720	2699s
+# not yet recomputed with checker/j3mine.py (computed by blocks/j3fast.py and by a separately written program not in this folder, equal):
+#   R(-,N(-,R))|R(-,N(-,R))|R(N(R,-),-)
+#   R(-,N(-,R))|R(-,N(R,-))|R(N(R,-),-)
+#   R(-,N(-,R))|R(N(-,R),-)|R(-,N(R,-))
+#   R(-,N(R,-))|R(-,N(R,-))|R(R(N,-),-)
+#   R(-,N(-,R))|R(N(-,R),-)|R(R(N,-),-)
